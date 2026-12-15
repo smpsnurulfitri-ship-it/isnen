@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif: Norma Hukum | SMPS Nurul Fitri</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN untuk Ikon Modern Kewarganegaraan -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts: Fredoka (Ramah Anak & Bulat) & Plus Jakarta Sans (Sangat Mudah Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Konfigurasi Kustom Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+          },
+          colors: {
+            holo: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Gaya Kustom CSS untuk Efek Hologram, Animasi Alam Pagi/Senja/Malam, dan Kartu Interaktif -->
+  <style>
+    :root {
+      --bg-sky-top: #0284c7;
+      --bg-sky-mid: #38bdf8;
+      --bg-sky-bot: #bae6fd;
+      --hill-back: #0369a1;
+      --hill-front: #0ea5e9;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --holo-border: rgba(34, 211, 238, 0.55);
+    }
+
+    /* Tema Pagi Cerah */
+    body.theme-pagi {
+      --bg-sky-top: #0284c7;
+      --bg-sky-mid: #38bdf8;
+      --bg-sky-bot: #e0f2fe;
+      --hill-back: #0284c7;
+      --hill-front: #0ea5e9;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+
+    /* Tema Senja Hangat Hologram */
+    body.theme-senja {
+      --bg-sky-top: #1e3a8a;
+      --bg-sky-mid: #3b82f6;
+      --bg-sky-bot: #fda4af;
+      --hill-back: #1d4ed8;
+      --hill-front: #2563eb;
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --text-main: #0f172a;
+      --text-muted: #1e293b;
+    }
+
+    /* Tema Malam Bintang Biru Hologram */
+    body.theme-malam {
+      --bg-sky-top: #020617;
+      --bg-sky-mid: #0f172a;
+      --bg-sky-bot: #1e3a8a;
+      --hill-back: #0f172a;
+      --hill-front: #1e293b;
+      --card-bg: rgba(248, 250, 252, 0.95);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+
+    body {
+      font-size: 17px; /* Ukuran font agak besar agar nyaman dibaca anak SMP */
+      line-height: 1.65;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 55%, var(--bg-sky-bot) 100%);
+      min-height: 100vh;
+      transition: background 1.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* Efek Kilau Biru Hologram */
+    .holo-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 35%, #3b82f6 70%, #6366f1 100%);
+      background-size: 200% 200%;
+      animation: holoShift 8s ease infinite;
+    }
+
+    .holo-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--holo-border);
+      box-shadow: 0 12px 32px -6px rgba(6, 182, 212, 0.22), 0 0 18px rgba(59, 130, 246, 0.15);
+    }
+
+    .holo-badge {
+      background: linear-gradient(90deg, #cffafe, #dbeafe, #e0e7ff, #cffafe);
+      background-size: 300% 100%;
+      animation: holoShift 6s linear infinite;
+    }
+
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Animasi Awan Bergerak */
+    @keyframes floatCloudSlow {
+      0% { transform: translateX(-15vw); }
+      100% { transform: translateX(110vw); }
+    }
+    @keyframes floatCloudFast {
+      0% { transform: translateX(-20vw); }
+      100% { transform: translateX(110vw); }
+    }
+    .cloud-1 { animation: floatCloudSlow 55s linear infinite; }
+    .cloud-2 { animation: floatCloudFast 38s linear infinite; animation-delay: -15s; }
+    .cloud-3 { animation: floatCloudSlow 65s linear infinite; animation-delay: -30s; }
+
+    /* Animasi Bintang Berkelip (Muncul saat Malam/Senja) */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star { animation: twinkle 3s ease-in-out infinite; }
+
+    /* Animasi Benda Langit (Matahari / Bulan) */
+    .celestial-orb {
+      transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animasi Mengambang Lembut untuk Ilustrasi Kartun */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bob {
+      animation: gentleBob 3.8s ease-in-out infinite;
+    }
+
+    /* Transisi Tab SPA */
+    .tab-section {
+      display: none;
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Styling Drag & Drop */
+    .draggable-item {
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .draggable-item:active {
+      cursor: grabbing;
+    }
+    .draggable-item.selected-touch {
+      border-color: #0284c7;
+      background-color: #e0f2fe;
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.35);
+    }
+    .drop-zone {
+      transition: all 0.25s ease;
+    }
+    .drop-zone.drag-over {
+      background-color: rgba(186, 230, 253, 0.75);
+      border-color: #0284c7;
+      transform: scale(1.01);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #06b6d4, #2563eb);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="theme-pagi relative selection:bg-cyan-300 selection:text-slate-900">
+
+  <!-- ==================== LATAR BELAKANG ALAM DINAMIS (PAGI / SENJA / MALAM) ==================== -->
+  <div id="nature-backdrop" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <!-- Bintang-Bintang (Terlihat jelas saat malam & samar saat senja) -->
+    <div id="stars-container" class="opacity-0 transition-opacity duration-1000">
+      <div class="star absolute top-10 left-[12%] w-2 h-2 bg-white rounded-full shadow-[0_0_8px_#fff]"></div>
+      <div class="star absolute top-20 left-[28%] w-1.5 h-1.5 bg-cyan-200 rounded-full" style="animation-delay: 0.7s"></div>
+      <div class="star absolute top-14 left-[48%] w-2.5 h-2.5 bg-white rounded-full shadow-[0_0_10px_#67e8f9]" style="animation-delay: 1.4s"></div>
+      <div class="star absolute top-28 left-[66%] w-1.5 h-1.5 bg-white rounded-full" style="animation-delay: 2.1s"></div>
+      <div class="star absolute top-12 left-[84%] w-2 h-2 bg-cyan-100 rounded-full shadow-[0_0_8px_#fff]" style="animation-delay: 0.4s"></div>
+      <div class="star absolute top-36 left-[18%] w-1.5 h-1.5 bg-white rounded-full" style="animation-delay: 1.8s"></div>
+      <div class="star absolute top-32 left-[78%] w-2 h-2 bg-white rounded-full" style="animation-delay: 1.1s"></div>
+    </div>
+
+    <!-- Matahari / Bulan Hologram -->
+    <div id="celestial-body" class="celestial-orb absolute top-16 right-[10%] w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-tr from-amber-300 via-yellow-200 to-white shadow-[0_0_60px_rgba(253,224,71,0.85)] flex items-center justify-center">
+      <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/40 blur-sm"></div>
+    </div>
+
+    <!-- Awan Kartun Bergerak -->
+    <svg class="cloud-1 absolute top-20 w-44 md:w-56 text-white/80 drop-shadow-sm" viewBox="0 0 200 70" fill="currentColor">
+      <path d="M45 60h110c16.6 0 30-11.2 30-25 0-12.5-11.1-22.8-25.5-24.7C154.2 4.1 141.7 0 127.5 0c-17.8 0-33 8.8-38.4 21.2C84.5 19.2 79 18 73 18c-16.6 0-30 10.5-30 23.5 0 .9.1 1.7.2 2.5C28.8 45.3 18 52.1 18 60h27z"/>
+    </svg>
+    <svg class="cloud-2 absolute top-36 w-36 md:w-48 text-white/65" viewBox="0 0 200 70" fill="currentColor">
+      <path d="M45 60h110c16.6 0 30-11.2 30-25 0-12.5-11.1-22.8-25.5-24.7C154.2 4.1 141.7 0 127.5 0c-17.8 0-33 8.8-38.4 21.2C84.5 19.2 79 18 73 18c-16.6 0-30 10.5-30 23.5 0 .9.1 1.7.2 2.5C28.8 45.3 18 52.1 18 60h27z"/>
+    </svg>
+    <svg class="cloud-3 absolute top-12 w-40 md:w-52 text-white/50" viewBox="0 0 200 70" fill="currentColor">
+      <path d="M45 60h110c16.6 0 30-11.2 30-25 0-12.5-11.1-22.8-25.5-24.7C154.2 4.1 141.7 0 127.5 0c-17.8 0-33 8.8-38.4 21.2C84.5 19.2 79 18 73 18c-16.6 0-30 10.5-30 23.5 0 .9.1 1.7.2 2.5C28.8 45.3 18 52.1 18 60h27z"/>
+    </svg>
+
+    <!-- Siluet Perbukitan Alam Nusantara di Bagian Bawah -->
+    <svg class="absolute bottom-0 left-0 w-full h-36 md:h-52 preserve-3d" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path fill="var(--hill-back)" fill-opacity="0.35" d="M0,130 C320,40 540,190 900,110 C1150,55 1320,130 1440,95 L1440,220 L0,220 Z"></path>
+      <path fill="var(--hill-front)" fill-opacity="0.45" d="M0,165 C280,210 620,85 980,155 C1210,200 1350,140 1440,160 L1440,220 L0,220 Z"></path>
+    </svg>
+  </div>
+
+  <!-- ==================== HEADER & NAVIGASI UTAMA (SPA 6 MENU) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b-2 border-cyan-300 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Baris Atas: Identitas Sekolah & Pengalih Suasana Alam -->
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Logo & Judul Aplikasi -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+          <div class="w-12 h-12 rounded-2xl holo-gradient flex items-center justify-center text-white shadow-lg shadow-cyan-500/30 shrink-0">
+            <i class="fa-solid fa-scale-balanced text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-300">
+                SMPS NURUL FITRI • KELAS 9
+              </span>
+              <span class="text-xs font-bold text-blue-700 hidden sm:inline">Fase D • Pendidikan Pancasila</span>
+            </div>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
+              Portal Edukasi <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-700">Norma Hukum</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Pengalih Suasana Alam (Pagi / Senja / Malam) -->
+        <div class="flex items-center gap-1.5 bg-sky-100/90 p-1.5 rounded-2xl border border-cyan-300 shadow-inner" role="group" aria-label="Pilih Suasana Latar">
+          <span class="text-xs font-bold text-sky-900 px-2 hidden md:inline"><i class="fa-solid fa-cloud-sun mr-1"></i>Suasana:</span>
+          <button onclick="setTheme('pagi')" id="btn-theme-pagi" class="theme-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 bg-white text-sky-700 shadow-sm transition">
+            <i class="fa-solid fa-sun text-amber-500"></i> <span>Pagi</span>
+          </button>
+          <button onclick="setTheme('senja')" id="btn-theme-senja" class="theme-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-700 hover:bg-white/60 transition">
+            <i class="fa-solid fa-mountain-sun text-rose-500"></i> <span>Senja</span>
+          </button>
+          <button onclick="setTheme('malam')" id="btn-theme-malam" class="theme-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-700 hover:bg-white/60 transition">
+            <i class="fa-solid fa-moon text-indigo-600"></i> <span>Malam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: 6 Menu Navigasi Tab SPA Ramah Anak -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar" aria-label="Navigasi Utama">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-500/30">
+          <i class="fa-solid fa-house-chimney"></i>
+          <span>Home</span>
+        </button>
+
+        <button onclick="switchTab('tujuan')" data-tab="tujuan" class="nav-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-sky-50 text-slate-700 hover:bg-cyan-100 border border-cyan-200">
+          <i class="fa-solid fa-bullseye text-cyan-600"></i>
+          <span>Tujuan Pembelajaran</span>
+        </button>
+
+        <button onclick="switchTab('materi')" data-tab="materi" class="nav-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-sky-50 text-slate-700 hover:bg-cyan-100 border border-cyan-200">
+          <i class="fa-solid fa-book-open-reader text-blue-600"></i>
+          <span>Materi Lengkap</span>
+        </button>
+
+        <button onclick="switchTab('kuis')" data-tab="kuis" class="nav-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-sky-50 text-slate-700 hover:bg-cyan-100 border border-cyan-200">
+          <i class="fa-solid fa-list-check text-indigo-600"></i>
+          <span>Kuis Interaktif (45)</span>
+        </button>
+
+        <button onclick="switchTab('dragdrop')" data-tab="dragdrop" class="nav-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-sky-50 text-slate-700 hover:bg-cyan-100 border border-cyan-200">
+          <i class="fa-solid fa-puzzle-piece text-teal-600"></i>
+          <span>Drag & Drop (30)</span>
+        </button>
+
+        <button onclick="switchTab('tentang')" data-tab="tentang" class="nav-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-sky-50 text-slate-700 hover:bg-cyan-100 border border-cyan-200">
+          <i class="fa-solid fa-chalkboard-user text-sky-600"></i>
+          <span>Tentang</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA (SINGLE PAGE APPLICATION) ==================== -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- =========================================================================
+         TAB 1: HOME (BERANDA INTERAKTIF)
+    ========================================================================== -->
+    <section id="tab-home" class="tab-section active space-y-8">
+      <!-- Hero Banner Utama -->
+      <div class="holo-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-300/25 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-blue-400/20 blur-2xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Kolom Teks Sambutan -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full holo-badge border border-cyan-400 text-sky-900 font-bold text-sm shadow-sm">
+              <i class="fa-solid fa-sparkles text-cyan-600"></i>
+              <span>Assalamu'alaikum & Salam Pancasila, Siswa Kelas 9!</span>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+              Belajar Seru & Paham Mendalam Tentang <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600">Norma Hukum</span>
+            </h2>
+
+            <p class="text-slate-700 text-lg leading-relaxed">
+              Selamat datang di media pembelajaran digital interaktif <strong>Pendidikan Pancasila (Fase D)</strong> untuk siswa-siswi hebat <strong>SMPS Nurul Fitri</strong>. Bersama Ibu <strong>Siti Tarbingah, S.Ag</strong>, mari kita pahami mengapa aturan hukum sangat penting untuk menjaga ketertiban, keamanan, dan keadilan di lingkungan sekolah maupun negara!
+            </p>
+
+            <!-- Tombol Aksi Cepat -->
+            <div class="flex flex-wrap gap-4 pt-2">
+              <button onclick="switchTab('materi')" class="px-6 py-4 rounded-2xl holo-gradient text-white font-bold text-lg shadow-lg shadow-cyan-500/35 hover:scale-105 transition flex items-center gap-3">
+                <i class="fa-solid fa-rocket"></i>
+                <span>Mulai Baca Materi</span>
+              </button>
+              <button onclick="switchTab('kuis')" class="px-6 py-4 rounded-2xl bg-white text-blue-700 border-2 border-blue-400 font-bold text-lg hover:bg-blue-50 hover:scale-105 transition flex items-center gap-3 shadow-sm">
+                <i class="fa-solid fa-trophy text-amber-500"></i>
+                <span>Uji Kuis 45 Soal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Ilustrasi Kartun Edukatif Tradisional/Nusantara (SVG Kustom Siswa SMP Putih-Biru & Timbangan Hukum) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="animate-bob w-full max-w-md bg-gradient-to-b from-cyan-100/80 to-blue-200/80 rounded-3xl p-5 border-2 border-cyan-300 shadow-inner">
+              <svg viewBox="0 0 420 330" class="w-full h-auto drop-shadow-md" role="img" aria-label="Ilustrasi Kartun Siswa SMP Berseragam Putih Biru Belajar Norma Hukum">
+                <!-- Latar Lingkaran Hologram -->
+                <circle cx="210" cy="165" r="140" fill="#ffffff" fill-opacity="0.75" />
+                <circle cx="210" cy="165" r="122" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="10 6" />
+
+                <!-- Siluet Gedung Sekolah SMPS Nurul Fitri di Belakang -->
+                <rect x="85" y="135" width="250" height="105" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5" />
+                <polygon points="75,135 210,85 345,135" fill="#0284c7" />
+                <rect x="165" y="108" width="90" height="22" rx="4" fill="#ffffff" />
+                <text x="210" y="123" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0369a1" text-anchor="middle">SMPS NURUL FITRI</text>
+                <!-- Bendera Merah Putih -->
+                <line x1="210" y1="42" x2="210" y2="85" stroke="#475569" stroke-width="3" />
+                <rect x="210" y="44" width="34" height="11" fill="#ef4444" />
+                <rect x="210" y="55" width="34" height="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
+
+                <!-- Karakter Siswa Putra SMP (Kiri - Peci/Rambut Rapi, Seragam Putih Biru) -->
+                <g transform="translate(95, 145)">
+                  <!-- Badan Seragam Putih -->
+                  <path d="M22,78 C22,62 68,62 68,78 L74,125 L16,125 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+                  <!-- Celana/Rok Biru SMP -->
+                  <rect x="20" y="122" width="50" height="25" fill="#1d4ed8" stroke="#1e293b" stroke-width="2" />
+                  <!-- Dasi Biru SMP -->
+                  <polygon points="45,72 40,82 45,105 50,82" fill="#1d4ed8" />
+                  <!-- Kepala -->
+                  <circle cx="45" cy="44" r="24" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+                  <!-- Peci Hitam Khas Pelajar Nusantara -->
+                  <path d="M23,34 C23,18 67,18 67,34 Z" fill="#0f172a" />
+                  <!-- Mata & Senyum Ramah -->
+                  <circle cx="37" cy="44" r="3" fill="#0f172a" />
+                  <circle cx="53" cy="44" r="3" fill="#0f172a" />
+                  <path d="M38,54 Q45,61 52,54" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Buku UUD 1945 di Tangan -->
+                  <rect x="52" y="88" width="32" height="24" rx="3" fill="#06b6d4" stroke="#0f172a" stroke-width="2" />
+                  <text x="68" y="103" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">UUD 45</text>
+                </g>
+
+                <!-- Karakter Siswi Putri SMP (Kanan - Berjilbab Putih Rapi, Seragam Putih Biru) -->
+                <g transform="translate(235, 145)">
+                  <!-- Jilbab Putih -->
+                  <path d="M18,45 C18,16 72,16 72,45 L78,96 C60,104 30,104 12,96 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+                  <!-- Wajah -->
+                  <circle cx="45" cy="46" r="20" fill="#fed7aa" />
+                  <!-- Mata & Senyum -->
+                  <circle cx="38" cy="45" r="2.8" fill="#0f172a" />
+                  <circle cx="52" cy="45" r="2.8" fill="#0f172a" />
+                  <path d="M39,54 Q45,60 51,54" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" />
+                  <!-- Rok Biru SMP -->
+                  <rect x="20" y="98" width="50" height="48" fill="#1d4ed8" stroke="#1e293b" stroke-width="2" />
+                </g>
+
+                <!-- Simbol Timbangan Keadilan Hologram di Tengah Atas -->
+                <g transform="translate(182, 148)">
+                  <circle cx="28" cy="28" r="26" fill="#0284c7" stroke="#67e8f9" stroke-width="3" />
+                  <line x1="28" y1="12" x2="28" y2="44" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                  <line x1="14" y1="20" x2="42" y2="20" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+                  <path d="M10,30 L14,20 L18,30 Z" fill="#fde047" />
+                  <path d="M38,30 L42,20 L46,30 Z" fill="#fde047" />
+                  <line x1="20" y1="44" x2="36" y2="44" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                </g>
+
+                <!-- Rumput Hijau Alam -->
+                <rect x="45" y="288" width="330" height="16" rx="8" fill="#10b981" />
+              </svg>
+              <p class="text-center text-sm font-bold text-sky-900 mt-2">
+                <i class="fa-solid fa-shield-halved text-cyan-600 mr-1"></i> "Taat Hukum Cermin Pelajar Pancasila Berkarakter"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kartu Fitur Utama Media Pembelajaran -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div onclick="switchTab('tujuan')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mb-4 group-hover:bg-cyan-600 group-hover:text-white transition">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Tujuan Belajar</h3>
+          <p class="text-slate-600 text-base">Pahami Capaian Pembelajaran Fase D & target kompetensi yang harus dikuasai.</p>
+        </div>
+
+        <div onclick="switchTab('materi')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition">
+            <i class="fa-solid fa-gavel"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Materi Lengkap</h3>
+          <p class="text-slate-600 text-base">6 bab interaktif mulai dari pengertian, ciri, sumber hukum, hingga contoh nyata.</p>
+        </div>
+
+        <div onclick="switchTab('kuis')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-600 group-hover:text-white transition">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 mb-2">45 Soal Kuis</h3>
+          <p class="text-slate-600 text-base">Latihan soal pilihan ganda lengkap dengan skor otomatis dan pembahasan.</p>
+        </div>
+
+        <div onclick="switchTab('dragdrop')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+          <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition">
+            <i class="fa-solid fa-puzzle-piece"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 mb-2">30 Drag & Drop</h3>
+          <p class="text-slate-600 text-base">Permainan sortir 30 kartu kasus norma hukum yang seru untuk HP & laptop.</p>
+        </div>
+      </div>
+
+      <!-- Kutipan Motivasi Hukum -->
+      <div class="holo-gradient rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shrink-0">
+            <i class="fa-solid fa-landmark-dome"></i>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest font-bold text-cyan-200">Pasal 1 Ayat (3) UUD NRI Tahun 1945</p>
+            <h4 class="font-display text-2xl font-bold">"Negara Indonesia adalah negara hukum."</h4>
+            <p class="text-cyan-50 text-base mt-1">Artinya, segala sendi kehidupan bermasyarakat, berbangsa, dan bernegara diatur berdasarkan hukum yang berlaku adil bagi semua warga negara.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('materi')" class="px-5 py-3 rounded-2xl bg-white text-sky-900 font-bold whitespace-nowrap hover:bg-cyan-50 transition shadow-md">
+          Pelajari Selengkapnya <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 2: TUJUAN PEMBELAJARAN LENGKAP (FASE D - KELAS 9)
+    ========================================================================== -->
+    <section id="tab-tujuan" class="tab-section space-y-6">
+      <div class="holo-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl holo-gradient text-white flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Kurikulum Merdeka • Fase D (Kelas IX SMP)</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Capaian & Tujuan Pembelajaran</h2>
+          </div>
+        </div>
+
+        <!-- Kotak Capaian Pembelajaran (CP) -->
+        <div class="bg-gradient-to-r from-cyan-50 to-blue-50 border-l-4 border-cyan-600 rounded-2xl p-5 mb-6">
+          <h3 class="font-bold text-lg text-sky-900 mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-scroll text-cyan-600"></i> Capaian Pembelajaran (CP) Elemen UUD NRI Tahun 1945:
+          </h3>
+          <p class="text-slate-700">
+            Peserta didik mampu memahami dan menerapkan norma dan aturan dalam kehidupan bermasyarakat, berbangsa, dan bernegara; memahami hak dan kewajiban warga negara sesuai UUD NRI Tahun 1945; serta menunjukkan perilaku disiplin, sadar hukum, dan bertanggung jawab sebagai pelajar Pancasila yang berakhlak mulia.
+          </p>
+        </div>
+
+        <!-- Daftar 6 Tujuan Pembelajaran Terstruktur -->
+        <h3 class="font-display text-xl font-bold text-slate-900 mb-4">
+          <i class="fa-solid fa-list-ol text-blue-600 mr-2"></i> Tujuan Pembelajaran Khusus (TP):
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- TP 1 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-600 text-white font-display font-bold flex items-center justify-center shrink-0">1</div>
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800">Pemahaman Konsep (C2)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Menjelaskan Hakikat Norma Hukum</h4>
+              <p class="text-slate-600 text-base mt-1">Siswa mampu mendefinisikan pengertian norma hukum menurut pandangan umum maupun para ahli hukum dengan bahasa sendiri secara tepat.</p>
+            </div>
+          </div>
+
+          <!-- TP 2 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-display font-bold flex items-center justify-center shrink-0">2</div>
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">Identifikasi (C2)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Mengidentifikasi Ciri & Sifat Norma Hukum</h4>
+              <p class="text-slate-600 text-base mt-1">Siswa mampu menguraikan sifat memaksa, mengikat, tegas, dan berlakunya sanksi nyata oleh aparat penegak hukum.</p>
+            </div>
+          </div>
+
+          <!-- TP 3 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-display font-bold flex items-center justify-center shrink-0">3</div>
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Analisis (C4)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Membedakan Norma Hukum dengan Norma Lain</h4>
+              <p class="text-slate-600 text-base mt-1">Siswa mampu membandingkan norma hukum dengan norma agama, kesusilaan, dan kesopanan dari segi sumber, tujuan, dan sanksinya.</p>
+            </div>
+          </div>
+
+          <!-- TP 4 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-display font-bold flex items-center justify-center shrink-0">4</div>
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Klasifikasi (C3)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Mengenali Sumber & Hierarki Hukum di Indonesia</h4>
+              <p class="text-slate-600 text-base mt-1">Siswa mampu menyebutkan dasar hukum tertulis di Indonesia mulai dari UUD NRI Tahun 1945 hingga Peraturan Daerah.</p>
+            </div>
+          </div>
+
+          <!-- TP 5 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-display font-bold flex items-center justify-center shrink-0">5</div>
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Penerapan (C3)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Memberikan Contoh Kepatuhan & Pelanggaran Hukum</h4>
+              <p class="text-slate-600 text-base mt-1">Siswa mampu menunjukkan contoh nyata perilaku taat norma hukum di keluarga, sekolah (SMPS Nurul Fitri), masyarakat, dan negara.</p>
+            </div>
+          </div>
+
+          <!-- TP 6 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-700 text-white font-display font-bold flex items-center justify-center shrink-0">6</div>
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Evaluasi & Sikap (A5)</span>
+              <h4 class="font-bold text-slate-900 mt-1">Membiasakan Budaya Sadar Hukum</h4>
+              <p class="text-slate-600 text-base mt-1">Siswa mampu mengevaluasi dampak pelanggaran hukum dan berkomitmen menjadi pelopor ketertiban bagi generasi muda.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dimensi Profil Pelajar Pancasila -->
+        <div class="mt-8 bg-sky-900 text-white rounded-3xl p-6">
+          <h3 class="font-display text-xl font-bold mb-4 flex items-center gap-2 text-cyan-300">
+            <i class="fa-solid fa-star"></i> Dimensi Profil Pelajar Pancasila yang Dikembangkan:
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white/10 rounded-2xl p-4 border border-cyan-400/30">
+              <div class="font-bold text-cyan-200 mb-1"><i class="fa-solid fa-hands-praying mr-1.5"></i> Beriman & Berakhlak Mulia</div>
+              <p class="text-sm text-sky-100">Menyadari bahwa menaati aturan yang adil merupakan bagian dari akhlak bernegara dan bermasyarakat.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-cyan-400/30">
+              <div class="font-bold text-cyan-200 mb-1"><i class="fa-solid fa-brain mr-1.5"></i> Bernalar Kritis</div>
+              <p class="text-sm text-sky-100">Mampu menganalisis kasus pelanggaran hukum di lingkungan sekitar secara objektif berdasarkan aturan.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-cyan-400/30">
+              <div class="font-bold text-cyan-200 mb-1"><i class="fa-solid fa-people-group mr-1.5"></i> Gotong Royong</div>
+              <p class="text-sm text-sky-100">Bekerja sama menjaga ketertiban kelas dan lingkungan sekolah agar nyaman untuk belajar bersama.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: MATERI LENGKAP & CONTOH NYATA (6 SUB-MODUL INTERAKTIF)
+    ========================================================================== -->
+    <section id="tab-materi" class="tab-section space-y-6">
+      <div class="holo-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-cyan-200 pb-5 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl holo-gradient text-white flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Bahan Ajar Komprehensif Kelas 9</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Materi Lengkap: Norma Hukum</h2>
+            </div>
+          </div>
+          <span class="text-sm font-bold bg-cyan-100 text-cyan-900 px-4 py-2 rounded-2xl border border-cyan-300">
+            <i class="fa-solid fa-hand-pointer mr-1"></i> Klik topik di bawah untuk membaca
+          </span>
+        </div>
+
+        <!-- Navigasi Sub-Materi (6 Bab) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8">
+          <button onclick="switchSubMateri(1)" id="sub-btn-1" class="sub-materi-btn active p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-600 bg-cyan-600 text-white shadow-md transition">
+            <i class="fa-solid fa-1 block text-lg mb-1"></i> Pengertian
+          </button>
+          <button onclick="switchSubMateri(2)" id="sub-btn-2" class="sub-materi-btn p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-200 bg-sky-50 text-slate-700 hover:bg-cyan-100 transition">
+            <i class="fa-solid fa-2 block text-lg mb-1"></i> Ciri & Sifat
+          </button>
+          <button onclick="switchSubMateri(3)" id="sub-btn-3" class="sub-materi-btn p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-200 bg-sky-50 text-slate-700 hover:bg-cyan-100 transition">
+            <i class="fa-solid fa-3 block text-lg mb-1"></i> Sumber Hukum
+          </button>
+          <button onclick="switchSubMateri(4)" id="sub-btn-4" class="sub-materi-btn p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-200 bg-sky-50 text-slate-700 hover:bg-cyan-100 transition">
+            <i class="fa-solid fa-4 block text-lg mb-1"></i> Perbandingan
+          </button>
+          <button onclick="switchSubMateri(5)" id="sub-btn-5" class="sub-materi-btn p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-200 bg-sky-50 text-slate-700 hover:bg-cyan-100 transition">
+            <i class="fa-solid fa-5 block text-lg mb-1"></i> Contoh Nyata
+          </button>
+          <button onclick="switchSubMateri(6)" id="sub-btn-6" class="sub-materi-btn p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-200 bg-sky-50 text-slate-700 hover:bg-cyan-100 transition">
+            <i class="fa-solid fa-6 block text-lg mb-1"></i> Fungsi & Tujuan
+          </button>
+        </div>
+
+        <!-- KONTEN SUB-MATERI 1: PENGERTIAN & HAKIKAT NORMA HUKUM -->
+        <div id="sub-materi-1" class="sub-materi-panel space-y-5">
+          <div class="bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-2xl p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">1. Pengertian & Hakikat Norma Hukum</h3>
+            <p class="text-cyan-50 text-lg">
+              <strong>Norma Hukum</strong> adalah peraturan-peraturan mengenai tingkah laku manusia dalam pergaulan masyarakat yang dibuat oleh badan-badan resmi negara (lembaga berwenang), bersifat memaksa, dan memiliki sanksi tegas serta nyata bagi siapa saja yang melanggarnya.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200">
+              <h4 class="font-bold text-lg text-sky-900 mb-2"><i class="fa-solid fa-puzzle-piece text-cyan-600 mr-2"></i> Mengapa Manusia Butuh Norma Hukum?</h4>
+              <p class="text-slate-700">
+                Filsuf Yunani Kuno, <strong>Aristoteles</strong>, menyebut manusia sebagai <em>Zoon Politicon</em> (makhluk yang selalu hidup bermasyarakat). Karena setiap orang memiliki kepentingan berbeda, benturan sangat mungkin terjadi. Oleh sebab itu, filsuf <strong>Marcus Tullius Cicero</strong> menegaskan adagium terkenal: <strong><em>"Ubi Societas Ibi Ius"</em></strong> yang artinya <em>"Di mana ada masyarakat, di situ ada hukum"</em>.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-blue-200">
+              <h4 class="font-bold text-lg text-sky-900 mb-2"><i class="fa-solid fa-user-graduate text-blue-600 mr-2"></i> Pengertian Menurut Para Ahli Hukum:</h4>
+              <ul class="space-y-2.5 text-slate-700">
+                <li><strong>• Prof. Dr. Mochtar Kusumaatmadja:</strong> Hukum adalah keseluruhan kaidah dan asas yang mengatur pergaulan hidup manusia dalam masyarakat untuk memelihara ketertiban.</li>
+                <li><strong>• E. Utrecht:</strong> Hukum adalah himpunan peraturan (perintah dan larangan) yang mengurus tata tertib suatu masyarakat dan karena itu harus ditaati oleh masyarakat itu.</li>
+                <li><strong>• J.C.T. Simorangkir & Woerjono Sastropranoto:</strong> Hukum ialah peraturan-peraturan yang bersifat memaksa, yang menentukan tingkah laku manusia dalam lingkungan masyarakat yang dibuat oleh badan resmi berwajib.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 flex items-start gap-4">
+            <i class="fa-solid fa-lightbulb text-3xl text-amber-500 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-amber-900 text-lg">Inti Penting untuk Diingat Siswa Kelas 9:</h4>
+              <p class="text-amber-950">Norma hukum memuat dua hal utama: <strong>Perintah</strong> (kewajiban yang harus dilakukan, contoh: membayar pajak, memakai helm) dan <strong>Larangan</strong> (perbuatan yang tidak boleh dilakukan, contoh: dilarang mencuri, dilarang merundung/bullying).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTEN SUB-MATERI 2: CIRI-CIRI & SIFAT NORMA HUKUM -->
+        <div id="sub-materi-2" class="sub-materi-panel hidden space-y-5">
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">2. Ciri-Ciri & Sifat Khas Norma Hukum</h3>
+            <p class="text-blue-50 text-lg">
+              Apa yang membedakan norma hukum dengan norma lainnya di masyarakat? Berikut 6 ciri dan sifat utama norma hukum yang wajib dipahami:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-landmark"></i></div>
+              <h4 class="font-bold text-slate-900 text-lg">1. Dibuat Badan Resmi Negara</h4>
+              <p class="text-slate-600 mt-1">Tidak dibuat sembarang orang, melainkan oleh lembaga berwenang seperti DPR bersama Presiden, atau Pemerintah Daerah bersama DPRD.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-hand-fist"></i></div>
+              <h4 class="font-bold text-slate-900 text-lg">2. Bersifat Memaksa (Imperatif)</h4>
+              <p class="text-slate-600 mt-1">Setiap warga negara wajib mematuhinya tanpa terkecuali, mau ataupun tidak mau, demi terwujudnya ketertiban umum.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-gavel"></i></div>
+              <h4 class="font-bold text-slate-900 text-lg">3. Sanksinya Tegas dan Nyata</h4>
+              <p class="text-slate-600 mt-1">Pelanggar mendapat hukuman langsung di dunia berupa denda uang, penyitaan barang, kurungan, penjara, hingga pencabutan hak tertentu.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-user-shield"></i></div>
+              <h4 class="font-bold text-slate-900 text-lg">4. Ditegakkan Aparat Negara</h4>
+              <p class="text-slate-600 mt-1">Pelaksanaannya diawasi oleh aparat penegak hukum resmi seperti Polisi, Jaksa, Hakim, dan Lembaga Pemasyarakatan (Lapas).</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-file-signature"></i></div>
+              <h4 class="font-bold text-slate-900 text-lg">5. Umumnya Tertulis & Kodifikasi</h4>
+              <p class="text-slate-600 mt-1">Sebagian besar dibukukan secara resmi (seperti UUD 1945, KUHP, UU Lalu Lintas), meskipun sebagian kecil ada yang tidak tertulis (hukum adat/konvensi).</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-scale-balanced"></i></div>
+              <h4 class="font-bold text-slate-900 text-lg">6. Berlaku Mengikat Semua Orang</h4>
+              <p class="text-slate-600 mt-1">Menganut asas <em>Equality Before the Law</em> (persamaan di hadapan hukum). Pejabat maupun rakyat biasa sama kedudukannya di mata hukum.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTEN SUB-MATERI 3: SUMBER & DASAR HUKUM DI INDONESIA -->
+        <div id="sub-materi-3" class="sub-materi-panel hidden space-y-5">
+          <div class="bg-gradient-to-r from-cyan-700 to-teal-600 text-white rounded-2xl p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">3. Sumber & Dasar Peraturan Hukum di Indonesia</h3>
+            <p class="text-cyan-50 text-lg">
+              Berdasarkan <strong>UU Nomor 12 Tahun 2011</strong> tentang Pembentukan Peraturan Perundang-undangan, tata urutan (hierarki) norma hukum tertulis di Indonesia disusun dari yang tertinggi hingga terendah:
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="bg-white border-l-8 border-cyan-600 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+              <span class="font-display text-2xl font-bold text-cyan-700 w-10 text-center">1</span>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945)</h4>
+                <p class="text-slate-600">Hukum dasar tertulis tertinggi di Indonesia yang menjadi sumber bagi seluruh peraturan di bawahnya.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border-l-8 border-blue-600 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+              <span class="font-display text-2xl font-bold text-blue-700 w-10 text-center">2</span>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">Ketetapan Majelis Permusyawaratan Rakyat (Tap MPR)</h4>
+                <p class="text-slate-600">Keputusan MPR yang memiliki kekuatan hukum mengikat ke luar dan ke dalam.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border-l-8 border-indigo-600 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+              <span class="font-display text-2xl font-bold text-indigo-700 w-10 text-center">3</span>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)</h4>
+                <p class="text-slate-600">Contoh: UU Lalu Lintas (UU No. 22/2009), UU Perlindungan Anak, UU ITE, dan KUHP.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border-l-8 border-sky-600 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+              <span class="font-display text-2xl font-bold text-sky-700 w-10 text-center">4</span>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">Peraturan Pemerintah (PP) & Peraturan Presiden (Perpres)</h4>
+                <p class="text-slate-600">Peraturan yang ditetapkan Presiden untuk menjalankan perintah Undang-Undang sebagaimana mestinya.</p>
+              </div>
+            </div>
+
+            <div class="bg-white border-l-8 border-teal-600 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+              <span class="font-display text-2xl font-bold text-teal-700 w-10 text-center">5</span>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">Peraturan Daerah (Perda Provinsi & Perda Kabupaten/Kota)</h4>
+                <p class="text-slate-600">Contoh: Perda Kawasan Tanpa Rokok, Perda Pengelolaan Sampah, dan Perda Ketertiban Umum.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-5">
+            <h4 class="font-bold text-sky-900 mb-1"><i class="fa-solid fa-circle-info text-sky-600 mr-1.5"></i> Tahukah Kamu Tentang Hukum Tidak Tertulis?</h4>
+            <p class="text-slate-700">Selain peraturan tertulis di atas, Indonesia juga mengakui <strong>Hukum Tidak Tertulis</strong> seperti <strong>Hukum Adat</strong> (aturan turun-temurun di daerah tertentu yang diakui negara) dan <strong>Konvensi Ketatanegaraan</strong> (contoh: Pidato Kenegaraan Presiden setiap tanggal 16 Agustus di depan sidang DPR/MPR).</p>
+          </div>
+        </div>
+
+        <!-- KONTEN SUB-MATERI 4: PERBANDINGAN NORMA HUKUM DENGAN 3 NORMA LAIN -->
+        <div id="sub-materi-4" class="sub-materi-panel hidden space-y-5">
+          <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">4. Perbandingan Norma Hukum dengan Norma Lainnya</h3>
+            <p class="text-indigo-50 text-lg">
+              Dalam kehidupan masyarakat Indonesia dikenal 4 macam norma. Perhatikan tabel perbedaan berikut agar kamu tidak tertukar saat menjawab soal!
+            </p>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-cyan-300 shadow-sm">
+            <table class="w-full text-left border-collapse bg-white">
+              <thead>
+                <tr class="bg-sky-900 text-white text-base">
+                  <th class="p-4 border-b border-sky-700">Aspek Pembeda</th>
+                  <th class="p-4 border-b border-sky-700 bg-cyan-700"><i class="fa-solid fa-scale-balanced mr-1"></i> Norma Hukum</th>
+                  <th class="p-4 border-b border-sky-700"><i class="fa-solid fa-mosque mr-1"></i> Norma Agama</th>
+                  <th class="p-4 border-b border-sky-700"><i class="fa-solid fa-heart mr-1"></i> Norma Kesusilaan</th>
+                  <th class="p-4 border-b border-sky-700"><i class="fa-solid fa-handshake mr-1"></i> Norma Kesopanan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr class="hover:bg-cyan-50/50">
+                  <td class="p-4 font-bold text-slate-900">Sumber Norma</td>
+                  <td class="p-4 font-semibold text-cyan-900 bg-cyan-50/70">Negara / Lembaga Resmi Pemerintah</td>
+                  <td class="p-4">Tuhan Yang Maha Esa (Kitab Suci)</td>
+                  <td class="p-4">Hati nurani manusia (batin pribadi)</td>
+                  <td class="p-4">Pergaulan & kebiasaan masyarakat setempat</td>
+                </tr>
+                <tr class="hover:bg-cyan-50/50">
+                  <td class="p-4 font-bold text-slate-900">Sifat & Daya Ikat</td>
+                  <td class="p-4 font-semibold text-cyan-900 bg-cyan-50/70">Memaksa & mengikat seluruh warga negara</td>
+                  <td class="p-4">Mengikat umat pemeluk agama masing-masing</td>
+                  <td class="p-4">Umum (universal) bagi setiap manusia</td>
+                  <td class="p-4">Relatif (berbeda-beda tiap daerah/budaya)</td>
+                </tr>
+                <tr class="hover:bg-cyan-50/50">
+                  <td class="p-4 font-bold text-slate-900">Bentuk Sanksi</td>
+                  <td class="p-4 font-semibold text-cyan-900 bg-cyan-50/70">Tegas, nyata, langsung (denda, kurungan, penjara)</td>
+                  <td class="p-4">Tidak langsung (dosa, balasan di akhirat)</td>
+                  <td class="p-4">Rasa bersalah, menyesal, gelisah, malu pada diri sendiri</td>
+                  <td class="p-4">Cemoohan, teguran, dikucilkan masyarakat</td>
+                </tr>
+                <tr class="hover:bg-cyan-50/50">
+                  <td class="p-4 font-bold text-slate-900">Contoh Perilaku</td>
+                  <td class="p-4 font-semibold text-cyan-900 bg-cyan-50/70">Memakai helm SNI, punya SIM, tidak mencuri</td>
+                  <td class="p-4">Melaksanakan shalat/ibadah, berdoa, bersedekah</td>
+                  <td class="p-4">Jujur tidak menyontek, menolong teman kesusahan</td>
+                  <td class="p-4">Mengucap salam, mencium tangan orang tua/guru</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KONTEN SUB-MATERI 5: CONTOH PENERAPAN DI 4 LINGKUNGAN + SANKSI NYATA -->
+        <div id="sub-materi-5" class="sub-materi-panel hidden space-y-5">
+          <div class="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-2xl p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">5. Contoh Penerapan Norma Hukum di 4 Lingkungan</h3>
+            <p class="text-teal-50 text-lg">
+              Bagaimana bentuk nyata perilaku patuh terhadap norma hukum dalam kehidupan sehari-hari siswa kelas 9? Simak contoh lengkapnya berikut ini:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Lingkungan Keluarga -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl"><i class="fa-solid fa-house-user"></i></div>
+                <h4 class="font-display text-xl font-bold text-slate-900">A. Lingkungan Keluarga</h4>
+              </div>
+              <ul class="space-y-2 text-slate-700">
+                <li><i class="fa-solid fa-check-circle text-cyan-600 mr-1.5"></i> Memiliki Kartu Keluarga (KK) dan Akta Kelahiran resmi dari Dukcapil.</li>
+                <li><i class="fa-solid fa-check-circle text-cyan-600 mr-1.5"></i> Orang tua melarang anak di bawah umur (belum punya SIM) mengendarai motor di jalan raya.</li>
+                <li><i class="fa-solid fa-check-circle text-cyan-600 mr-1.5"></i> Tidak melakukan kekerasan dalam rumah tangga (dilindungi UU Penghapusan KDRT).</li>
+                <li><i class="fa-solid fa-check-circle text-cyan-600 mr-1.5"></i> Membayar pajak bumi dan bangunan (PBB) tempat tinggal tepat waktu.</li>
+              </ul>
+            </div>
+
+            <!-- Lingkungan Sekolah (SMPS Nurul Fitri) -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-blue-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl"><i class="fa-solid fa-school"></i></div>
+                <h4 class="font-display text-xl font-bold text-slate-900">B. Lingkungan Sekolah (SMPS Nurul Fitri)</h4>
+              </div>
+              <ul class="space-y-2 text-slate-700">
+                <li><i class="fa-solid fa-check-circle text-blue-600 mr-1.5"></i> Mematuhi Tata Tertib Sekolah sebagai aturan resmi yang berlaku di lingkungan pendidikan.</li>
+                <li><i class="fa-solid fa-check-circle text-blue-600 mr-1.5"></i> Tidak melakukan perundungan (<em>bullying</em>) fisik maupun siber (melanggar UU Perlindungan Anak & UU ITE).</li>
+                <li><i class="fa-solid fa-check-circle text-blue-600 mr-1.5"></i> Tidak membawa senjata tajam, rokok, vape, maupun obat-obatan terlarang ke sekolah.</li>
+                <li><i class="fa-solid fa-check-circle text-blue-600 mr-1.5"></i> Menjaga fasilitas sekolah (meja, kursi, lab komputer) agar tidak dirusak (vandalisme).</li>
+              </ul>
+            </div>
+
+            <!-- Lingkungan Masyarakat -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-indigo-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl"><i class="fa-solid fa-people-roof"></i></div>
+                <h4 class="font-display text-xl font-bold text-slate-900">C. Lingkungan Masyarakat</h4>
+              </div>
+              <ul class="space-y-2 text-slate-700">
+                <li><i class="fa-solid fa-check-circle text-indigo-600 mr-1.5"></i> Tamu yang menginap lebih dari 1x24 jam wajib lapor kepada Ketua RT/RW setempat.</li>
+                <li><i class="fa-solid fa-check-circle text-indigo-600 mr-1.5"></i> Tidak membuang sampah sembarangan ke sungai atau selokan (melanggar Perda Kebersihan).</li>
+                <li><i class="fa-solid fa-check-circle text-indigo-600 mr-1.5"></i> Tidak main hakim sendiri saat menangkap pelaku kejahatan, melainkan menyerahkannya ke polisi.</li>
+                <li><i class="fa-solid fa-check-circle text-indigo-600 mr-1.5"></i> Tidak menyebarkan berita bohong (<em>hoaks</em>) atau ujaran kebencian di grup media sosial warga.</li>
+              </ul>
+            </div>
+
+            <!-- Lingkungan Bangsa & Negara -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-teal-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl"><i class="fa-solid fa-flag"></i></div>
+                <h4 class="font-display text-xl font-bold text-slate-900">D. Lingkungan Bangsa & Negara</h4>
+              </div>
+              <ul class="space-y-2 text-slate-700">
+                <li><i class="fa-solid fa-check-circle text-teal-600 mr-1.5"></i> Mematuhi rambu lalu lintas, berhenti di belakang garis marka saat lampu merah menyala.</li>
+                <li><i class="fa-solid fa-check-circle text-teal-600 mr-1.5"></i> Warga negara berusia 17 tahun ke atas wajib memiliki KTP Elektronik (e-KTP).</li>
+                <li><i class="fa-solid fa-check-circle text-teal-600 mr-1.5"></i> Menghindari tindak pidana korupsi, pencurian, penipuan, dan penyalahgunaan narkoba.</li>
+                <li><i class="fa-solid fa-check-circle text-teal-600 mr-1.5"></i> Menghormati simbol-simbol negara (Bendera Merah Putih, Bahasa Indonesia, Garuda Pancasila, Lagu Indonesia Raya).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTEN SUB-MATERI 6: FUNGSI & TUJUAN NORMA HUKUM -->
+        <div id="sub-materi-6" class="sub-materi-panel hidden space-y-5">
+          <div class="bg-gradient-to-r from-sky-700 to-blue-700 text-white rounded-2xl p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">6. Fungsi & Tujuan Norma Hukum Bagi Kehidupan Bersama</h3>
+            <p class="text-sky-50 text-lg">
+              Menurut ahli filsafat hukum <strong>Gustav Radbruch</strong>, hukum memiliki 3 nilai dasar utama yaitu <strong>Keadilan</strong>, <strong>Kemanfaatan</strong>, dan <strong>Kepastian Hukum</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-shield-heart"></i></div>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">1. Melindungi Hak Asasi Manusia (HAM)</h4>
+                <p class="text-slate-600">Melindungi jiwa, harta benda, kehormatan, dan kebebasan setiap warga negara dari gangguan pihak lain.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-peace"></i></div>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">2. Menciptakan Ketertiban & Kedamaian</h4>
+                <p class="text-slate-600">Mencegah kekacauan (anarki) dan hukum rimba (siapa kuat dia menang) di dalam kehidupan masyarakat.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-scale-unbalanced-flip"></i></div>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">3. Mewujudkan Keadilan Sosial</h4>
+                <p class="text-slate-600">Memberikan hak sesuai porsinya dan menjatuhkan sanksi secara adil tanpa memandang status kaya atau miskin.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border-2 border-cyan-200 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-handshake-angle"></i></div>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">4. Sarana Penyelesaian Sengketa</h4>
+                <p class="text-slate-600">Menyediakan jalur resmi melalui pengadilan agar perselisihan diselesaikan secara damai dan bermartabat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Lanjut ke Kuis -->
+        <div class="mt-8 pt-5 border-t border-cyan-200 flex flex-wrap items-center justify-between gap-4">
+          <p class="text-slate-700 font-semibold"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> Sudah membaca semua 6 sub-materi di atas? Ayo uji pemahamanmu!</p>
+          <button onclick="switchTab('kuis')" class="px-6 py-3 rounded-2xl holo-gradient text-white font-bold shadow-md hover:scale-105 transition">
+            Lanjut ke Kuis 45 Soal <i class="fa-solid fa-arrow-right ml-1.5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: KUIS INTERAKTIF (45 SOAL PILIHAN GANDA + PEMBAHASAN)
+    ========================================================================== -->
+    <section id="tab-kuis" class="tab-section space-y-6">
+      <div class="holo-card rounded-3xl p-6 sm:p-8">
+        <!-- Header Kuis -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-cyan-200 pb-5 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl holo-gradient text-white flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Evaluasi Mandiri Siswa Kelas 9</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Kuis Interaktif Norma Hukum (45 Soal)</h2>
+            </div>
+          </div>
+
+          <!-- Input Identitas Siswa Singkat -->
+          <div class="flex flex-wrap items-center gap-2 bg-sky-50 p-2.5 rounded-2xl border border-cyan-300">
+            <input type="text" id="student-name" placeholder="Ketik Nama Lengkap..." class="px-3 py-1.5 rounded-xl border border-cyan-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white" />
+            <select id="student-class" class="px-3 py-1.5 rounded-xl border border-cyan-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white">
+              <option value="Kelas 9A">Kelas 9A</option>
+              <option value="Kelas 9B">Kelas 9B</option>
+              <option value="Kelas 9C">Kelas 9C</option>
+              <option value="Kelas 9D">Kelas 9D</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Baris Status & Mode Latihan -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-2xl border border-cyan-200 mb-6">
+          <div class="flex items-center gap-4 flex-wrap">
+            <span class="font-bold text-sky-900"><i class="fa-solid fa-file-pen text-cyan-600 mr-1"></i> Soal: <span id="quiz-progress-text" class="text-blue-700">1 / 45</span></span>
+            <span class="font-bold text-emerald-700"><i class="fa-solid fa-check-double mr-1"></i> Terjawab: <span id="quiz-answered-count">0</span>/45</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-cyan-300">
+              <input type="checkbox" id="instant-feedback-toggle" checked class="w-4 h-4 accent-cyan-600 rounded" />
+              <span>Langsung Tampilkan Pembahasan</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Layout Grid Kuis: Kiri Soal Aktif, Kanan Peta Nomor 1-45 -->
+        <div id="quiz-active-area" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Area Soal Utama -->
+          <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-cyan-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span id="quiz-question-badge" class="px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-800 font-bold text-sm">
+                  Soal Nomor 1
+                </span>
+                <span id="quiz-category-badge" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-200">
+                  Konsep Dasar
+                </span>
+              </div>
+
+              <!-- Teks Pertanyaan -->
+              <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 mb-6 leading-relaxed">
+                Memuat soal...
+              </h3>
+
+              <!-- Pilihan Jawaban A, B, C, D -->
+              <div id="quiz-options-container" class="space-y-3"></div>
+
+              <!-- Kotak Pembahasan Langsung -->
+              <div id="quiz-explanation-box" class="hidden mt-6 p-4 rounded-2xl border-2">
+                <p id="quiz-explanation-title" class="font-bold text-base mb-1"></p>
+                <p id="quiz-explanation-text" class="text-slate-700 text-base"></p>
+              </div>
+            </div>
+
+            <!-- Tombol Navigasi Sebelumnya / Ragu-ragu / Selanjutnya / Selesai -->
+            <div class="mt-8 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 disabled:opacity-40 transition">
+                <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+              </button>
+
+              <button onclick="toggleDoubt()" id="btn-doubt-q" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-bold hover:bg-amber-200 transition">
+                <i class="fa-solid fa-flag mr-1"></i> Ragu-Ragu
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition">
+                  Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+                <button onclick="finishQuiz()" id="btn-finish-q" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shadow-md transition">
+                  <i class="fa-solid fa-paper-plane mr-1"></i> Selesai & Nilai
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peta Nomor Soal 1 - 45 -->
+          <div class="lg:col-span-4 bg-white rounded-3xl p-5 border-2 border-cyan-200 shadow-sm">
+            <h4 class="font-display font-bold text-lg text-slate-900 mb-3 flex items-center justify-between">
+              <span><i class="fa-solid fa-grip text-cyan-600 mr-1.5"></i> Navigasi 45 Soal</span>
+              <button onclick="resetQuiz()" class="text-xs font-bold text-rose-600 hover:underline"><i class="fa-solid fa-rotate-right mr-1"></i>Reset</button>
+            </h4>
+
+            <!-- Legenda Warna -->
+            <div class="flex flex-wrap gap-3 text-xs font-semibold text-slate-600 mb-4 pb-3 border-b border-slate-100">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-cyan-600 inline-block"></span> Aktif</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Terjawab</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum</span>
+            </div>
+
+            <div id="quiz-number-grid" class="grid grid-cols-5 sm:grid-cols-9 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Area Hasil Akhir Kuis (Muncul saat Selesai) -->
+        <div id="quiz-result-area" class="hidden bg-white rounded-3xl p-6 sm:p-10 border-2 border-cyan-400 text-center space-y-6">
+          <div class="w-20 h-20 mx-auto rounded-3xl holo-gradient text-white flex items-center justify-center text-4xl shadow-lg">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <span class="px-4 py-1 rounded-full bg-cyan-100 text-cyan-800 font-bold text-sm">Laporan Hasil Belajar SMPS Nurul Fitri</span>
+            <h3 class="font-display text-3xl font-bold text-slate-900 mt-2" id="result-student-title">Hasil Kuis Siswa</h3>
+            <p class="text-slate-600 mt-1" id="result-predicate-desc">Luar biasa! Terus pertahankan semangat belajarmu.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <div class="bg-cyan-50 p-4 rounded-2xl border border-cyan-300">
+              <div class="text-xs font-bold text-cyan-800 uppercase">Nilai Akhir</div>
+              <div class="font-display text-4xl font-bold text-cyan-700 mt-1" id="result-score">0</div>
+            </div>
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-300">
+              <div class="text-xs font-bold text-emerald-800 uppercase">Jawaban Benar</div>
+              <div class="font-display text-4xl font-bold text-emerald-600 mt-1" id="result-correct">0</div>
+            </div>
+            <div class="bg-rose-50 p-4 rounded-2xl border border-rose-300">
+              <div class="text-xs font-bold text-rose-800 uppercase">Jawaban Salah</div>
+              <div class="font-display text-4xl font-bold text-rose-600 mt-1" id="result-wrong">0</div>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-300">
+              <div class="text-xs font-bold text-amber-800 uppercase">Predikat</div>
+              <div class="font-display text-2xl font-bold text-amber-700 mt-2" id="result-grade">-</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4 pt-4">
+            <button onclick="reviewQuizAnswers()" class="px-6 py-3 rounded-2xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition">
+              <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Lihat Pembahasan Soal
+            </button>
+            <button onclick="resetQuiz()" class="px-6 py-3 rounded-2xl holo-gradient text-white font-bold hover:scale-105 transition shadow-md">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Kuis Dari Awal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: DRAG AND DROP (30 PILIHAN / KARTU KASUS INTERAKTIF)
+    ========================================================================== -->
+    <section id="tab-dragdrop" class="tab-section space-y-6">
+      <div class="holo-card rounded-3xl p-6 sm:p-8">
+        <!-- Header Drag & Drop -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-cyan-200 pb-5 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl holo-gradient text-white flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Permainan Klasifikasi 30 Kartu Kasus</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Tantangan Drag & Drop Norma Hukum</h2>
+            </div>
+          </div>
+
+          <!-- Skor & Tombol Reset -->
+          <div class="flex items-center gap-3 flex-wrap">
+            <div class="px-4 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-300 font-bold text-emerald-800">
+              <i class="fa-solid fa-star text-amber-500 mr-1"></i> Skor Total: <span id="dd-total-score">0</span> / 30
+            </div>
+            <button onclick="resetAllDragDrop()" class="px-4 py-2 rounded-2xl bg-rose-100 text-rose-700 font-bold hover:bg-rose-200 transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Reset Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Petunjuk Ramah HP & Laptop -->
+        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 mb-6 flex items-start gap-3">
+          <i class="fa-solid fa-hand-pointer text-2xl text-cyan-600 mt-0.5"></i>
+          <div class="text-sm sm:text-base text-slate-700">
+            <strong>Cara Bermain (Bisa di Laptop maupun HP/Tablet):</strong>
+            Tarik (<em>drag</em>) kartu situasi ke kotak kategori yang tepat, <strong>ATAU</strong> cukup <strong>ketuk/klik kartu</strong> lalu <strong>ketuk kotak tujuan</strong> di bawah! Terdapat <strong>3 Ronde (masing-masing 10 kartu = total 30 pilihan)</strong>.
+          </div>
+        </div>
+
+        <!-- Navigasi Ronde 1, 2, 3 (Masing-masing 10 item = 30 item) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchDDRound(1)" id="dd-round-btn-1" class="dd-round-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base bg-cyan-600 text-white shadow-md transition">
+              Ronde 1: Hukum vs Non-Hukum (1-10)
+            </button>
+            <button onclick="switchDDRound(2)" id="dd-round-btn-2" class="dd-round-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base bg-sky-100 text-slate-700 hover:bg-cyan-100 transition">
+              Ronde 2: Kepatuhan vs Pelanggaran (11-20)
+            </button>
+            <button onclick="switchDDRound(3)" id="dd-round-btn-3" class="dd-round-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base bg-sky-100 text-slate-700 hover:bg-cyan-100 transition">
+              Ronde 3: Ciri vs Sumber Hukum (21-30)
+            </button>
+          </div>
+
+          <button onclick="checkCurrentDDRound()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shadow-md transition">
+            <i class="fa-solid fa-check-double mr-1.5"></i> Periksa Jawaban Ronde Ini
+          </button>
+        </div>
+
+        <!-- Wadah Kartu Sumber yang Belum Dikelompokkan -->
+        <div class="bg-slate-50 rounded-3xl p-5 border-2 border-dashed border-cyan-400 mb-6">
+          <h3 class="font-bold text-slate-800 mb-3 flex items-center justify-between">
+            <span><i class="fa-solid fa-layer-group text-cyan-600 mr-1.5"></i> Kartu Pilihan (Tarik atau Klik Kartu):</span>
+            <span id="dd-remaining-label" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-100 text-cyan-800">10 kartu tersisa</span>
+          </h3>
+          <div id="dd-source-pool" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 min-h-[90px]"></div>
+        </div>
+
+        <!-- 2 Zona Drop Kategori Dinamis Sesuai Ronde -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Zona Kiri -->
+          <div id="dd-zone-left" onclick="handleZoneClick('left')" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'left')" class="drop-zone bg-gradient-to-b from-cyan-50 to-white rounded-3xl p-5 border-2 border-cyan-400 min-h-[260px] flex flex-col">
+            <div class="flex items-center gap-3 pb-3 mb-4 border-b-2 border-cyan-200">
+              <div id="dd-zone-left-icon" class="w-11 h-11 rounded-2xl bg-cyan-600 text-white flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div>
+                <h4 id="dd-zone-left-title" class="font-display text-lg sm:text-xl font-bold text-cyan-950">Kategori A</h4>
+                <p id="dd-zone-left-desc" class="text-xs sm:text-sm text-cyan-800">Deskripsi kategori A</p>
+              </div>
+            </div>
+            <div id="dd-zone-left-items" class="space-y-2.5 flex-1"></div>
+          </div>
+
+          <!-- Zona Kanan -->
+          <div id="dd-zone-right" onclick="handleZoneClick('right')" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'right')" class="drop-zone bg-gradient-to-b from-indigo-50 to-white rounded-3xl p-5 border-2 border-indigo-400 min-h-[260px] flex flex-col">
+            <div class="flex items-center gap-3 pb-3 mb-4 border-b-2 border-indigo-200">
+              <div id="dd-zone-right-icon" class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <h4 id="dd-zone-right-title" class="font-display text-lg sm:text-xl font-bold text-indigo-950">Kategori B</h4>
+                <p id="dd-zone-right-desc" class="text-xs sm:text-sm text-indigo-800">Deskripsi kategori B</p>
+              </div>
+            </div>
+            <div id="dd-zone-right-items" class="space-y-2.5 flex-1"></div>
+          </div>
+        </div>
+
+        <!-- Umpan Balik Hasil Cek Ronde -->
+        <div id="dd-feedback-banner" class="hidden mt-6 p-4 rounded-2xl border-2 font-bold text-center text-base"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 6: TENTANG PENGEMBANG & PANDUAN PENGGUNAAN
+    ========================================================================== -->
+    <section id="tab-tentang" class="tab-section space-y-6">
+      <div class="holo-card rounded-3xl p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Ilustrasi Profil Guru Pendidikan Pancasila -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center">
+            <div class="w-44 h-44 rounded-full holo-gradient p-1.5 shadow-xl mb-4">
+              <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                <!-- Ilustrasi Kartun Ibu Guru Muslimah Ramah -->
+                <svg viewBox="0 0 180 180" class="w-40 h-40" aria-label="Ilustrasi Kartun Ibu Guru Siti Tarbingah, S.Ag">
+                  <circle cx="90" cy="90" r="85" fill="#e0f2fe" />
+                  <!-- Jilbab Biru Hologram -->
+                  <path d="M40,92 C40,38 140,38 140,92 L150,165 C115,176 65,176 30,165 Z" fill="#0284c7" />
+                  <path d="M48,92 C48,46 132,46 132,92 L138,150 C110,158 70,158 42,150 Z" fill="#38bdf8" />
+                  <!-- Wajah Ramah -->
+                  <circle cx="90" cy="88" r="34" fill="#fed7aa" />
+                  <!-- Kacamata Edukatif -->
+                  <circle cx="77" cy="85" r="9" fill="none" stroke="#1e293b" stroke-width="2.5" />
+                  <circle cx="103" cy="85" r="9" fill="none" stroke="#1e293b" stroke-width="2.5" />
+                  <line x1="86" y1="85" x2="94" y2="85" stroke="#1e293b" stroke-width="2.5" />
+                  <!-- Mata & Senyum -->
+                  <circle cx="77" cy="85" r="3" fill="#0f172a" />
+                  <circle cx="103" cy="85" r="3" fill="#0f172a" />
+                  <path d="M79,102 Q90,112 101,102" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" />
+                  <!-- Bros Garuda/Bintang di Jilbab -->
+                  <circle cx="90" cy="132" r="8" fill="#fde047" stroke="#b45309" stroke-width="1.5" />
+                </svg>
+              </div>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-800 font-bold text-xs uppercase tracking-wider">Pengembang Media</span>
+            <h3 class="font-display text-2xl font-bold text-slate-900 mt-2">Siti Tarbingah, S.Ag</h3>
+            <p class="text-blue-700 font-bold">Guru Mata Pelajaran Pendidikan Pancasila (PKn)</p>
+            <p class="text-slate-600 font-semibold text-sm mt-1"><i class="fa-solid fa-school text-cyan-600 mr-1"></i> SMPS Nurul Fitri</p>
+          </div>
+
+          <!-- Deskripsi & Informasi Media Pembelajaran -->
+          <div class="lg:col-span-8 space-y-5">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+              Tentang Media Pembelajaran Interaktif Ini
+            </h2>
+            <p class="text-slate-700 leading-relaxed">
+              Media pembelajaran berbasis web ini dirancang khusus oleh Ibu <strong>Siti Tarbingah, S.Ag</strong> untuk mendukung proses belajar mengajar mata pelajaran <strong>Pendidikan Pancasila Kelas 9 (Fase D)</strong> di <strong>SMPS Nurul Fitri</strong>. Dengan mengusung pendekatan visual ramah anak, nuansa biru hologram yang segar, serta latihan interaktif berjenjang, diharapkan peserta didik tidak hanya menghafal pasal-pasal hukum, tetapi mampu mengamalkan kesadaran hukum dalam kehidupan sehari-hari.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-sky-50 rounded-2xl p-4 border border-cyan-200">
+                <h4 class="font-bold text-sky-900 mb-1"><i class="fa-solid fa-book text-cyan-600 mr-1.5"></i> Identitas Kurikulum</h4>
+                <ul class="text-sm text-slate-700 space-y-1">
+                  <li>• <strong>Satuan Pendidikan:</strong> SMPS Nurul Fitri</li>
+                  <li>• <strong>Mata Pelajaran:</strong> Pendidikan Pancasila (PKn)</li>
+                  <li>• <strong>Kelas / Fase:</strong> Kelas IX (Sembilan) / Fase D</li>
+                  <li>• <strong>Materi Pokok:</strong> Norma Hukum dan Kepatuhan Hukum</li>
+                </ul>
+              </div>
+
+              <div class="bg-blue-50 rounded-2xl p-4 border border-blue-200">
+                <h4 class="font-bold text-blue-900 mb-1"><i class="fa-solid fa-laptop-code text-blue-600 mr-1.5"></i> Fitur Unggulan Media</h4>
+                <ul class="text-sm text-slate-700 space-y-1">
+                  <li>• Navigasi 6 Tab Single Page Tanpa Reload</li>
+                  <li>• Pengalih Suasana Alam (Pagi, Senja, Malam)</li>
+                  <li>• 6 Bab Materi Lengkap + Tabel Perbandingan</li>
+                  <li>• 45 Soal Evaluasi + 30 Kartu Drag & Drop</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-2xl">
+              <h4 class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-heart text-rose-500 mr-1.5"></i> Pesan Ibu Guru untuk Siswa Kelas 9:</h4>
+              <p class="text-amber-950 italic">
+                "Anak-anakku kelas 9 SMPS Nurul Fitri yang Ibu banggakan, menjadi pelajar cerdas saja tidak cukup tanpa karakter yang taat aturan. Mulailah disiplin dari hal kecil di rumah dan sekolah, karena dari sanalah lahir generasi penerus bangsa yang bermartabat."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 bg-sky-950/90 backdrop-blur-md text-cyan-100 border-t-2 border-cyan-500/40 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-white text-lg">Media Pembelajaran Pendidikan Pancasila • Norma Hukum</p>
+        <p class="text-sm text-cyan-200">Dikembangkan oleh <strong>Siti Tarbingah, S.Ag</strong> — Guru PKn <strong>SMPS Nurul Fitri</strong> (Kelas 9 / Fase D)</p>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-cyan-400/30 text-cyan-200">
+          <i class="fa-solid fa-scale-balanced mr-1"></i> Sadar Hukum Sejak Dini
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIKA SPA, 45 KUIS & 30 DRAG DROP ==================== -->
+  <script>
+    /* =========================================================================
+       1. PENGATURAN SUASANA ALAM (PAGI / SENJA / MALAM)
+    ========================================================================= */
+    function setTheme(mode) {
+      const body = document.body;
+      const stars = document.getElementById('stars-container');
+      const orb = document.getElementById('celestial-body');
+
+      body.classList.remove('theme-pagi', 'theme-senja', 'theme-malam');
+      body.classList.add('theme-' + mode);
+
+      // Update tampilan tombol suasana aktif
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-sky-700', 'shadow-sm');
+        btn.classList.add('text-slate-700');
+      });
+      const activeBtn = document.getElementById('btn-theme-' + mode);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-sky-700', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-700');
+      }
+
+      // Atur bintang dan matahari/bulan
+      if (mode === 'pagi') {
+        stars.style.opacity = '0';
+        orb.style.top = '4rem';
+        orb.style.right = '10%';
+        orb.className = 'celestial-orb absolute w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-tr from-amber-300 via-yellow-200 to-white shadow-[0_0_60px_rgba(253,224,71,0.85)] flex items-center justify-center';
+      } else if (mode === 'senja') {
+        stars.style.opacity = '0.45';
+        orb.style.top = '14rem';
+        orb.style.right = '18%';
+        orb.className = 'celestial-orb absolute w-28 h-28 md:w-36 md:h-36 rounded-full bg-gradient-to-tr from-rose-500 via-orange-300 to-amber-200 shadow-[0_0_70px_rgba(251,113,133,0.85)] flex items-center justify-center';
+      } else if (mode === 'malam') {
+        stars.style.opacity = '1';
+        orb.style.top = '4.5rem';
+        orb.style.right = '12%';
+        orb.className = 'celestial-orb absolute w-20 h-20 md:w-28 md:h-28 rounded-full bg-gradient-to-tr from-cyan-200 via-slate-100 to-white shadow-[0_0_55px_rgba(103,232,249,0.9)] flex items-center justify-center';
+      }
+    }
+
+    /* =========================================================================
+       2. SISTEM NAVIGASI TAB SINGLE PAGE APPLICATION (6 MENU UTAMA)
+    ========================================================================= */
+    function switchTab(tabName) {
+      // Sembunyikan semua section tab
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Tampilkan section yang dipilih
+      const targetSec = document.getElementById('tab-' + tabName);
+      if (targetSec) {
+        targetSec.classList.add('active');
+      }
+
+      // Perbarui gaya tombol navigasi
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-500/30';
+        } else {
+          btn.className = 'nav-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base whitespace-nowrap transition-all bg-sky-50 text-slate-700 hover:bg-cyan-100 border border-cyan-200';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       3. NAVIGASI SUB-MATERI (6 BAB MATERI NORMA HUKUM)
+    ========================================================================= */
+    function switchSubMateri(num) {
+      document.querySelectorAll('.sub-materi-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.getElementById('sub-materi-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.sub-materi-btn').forEach(btn => {
+        btn.className = 'sub-materi-btn p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-200 bg-sky-50 text-slate-700 hover:bg-cyan-100 transition';
+      });
+      const activeSubBtn = document.getElementById('sub-btn-' + num);
+      activeSubBtn.className = 'sub-materi-btn active p-3 rounded-2xl font-bold text-sm text-center border-2 border-cyan-600 bg-cyan-600 text-white shadow-md transition';
+    }
+
+    /* =========================================================================
+       4. DATABASE 45 SOAL KUIS INTERAKTIF (PENDIDIKAN PANCASILA KELAS 9)
+    ========================================================================= */
+    const quizQuestions = [
+      {
+        cat: "Pengertian Norma Hukum",
+        q: "Peraturan hidup yang dibuat oleh badan-badan resmi negara dan bersifat memaksa serta memiliki sanksi tegas disebut ....",
+        options: ["Norma kesopanan", "Norma kesusilaan", "Norma hukum", "Norma agama"],
+        ans: 2,
+        exp: "Norma hukum adalah aturan yang dibuat oleh lembaga resmi negara, bersifat memaksa, dan memiliki sanksi tegas serta nyata."
+      },
+      {
+        cat: "Adagium Hukum",
+        q: "Filsuf Marcus Tullius Cicero mengungkapkan adagium terkenal 'Ubi Societas Ibi Ius' yang artinya adalah ....",
+        options: ["Hukum hanya berlaku bagi penguasa", "Di mana ada masyarakat, di situ ada hukum", "Hukum tidak boleh ditulis secara resmi", "Masyarakat dapat hidup tanpa aturan"],
+        ans: 1,
+        exp: "'Ubi Societas Ibi Ius' berarti di mana ada masyarakat, di situ ada hukum, karena manusia membutuhkan aturan untuk mencegah konflik."
+      },
+      {
+        cat: "Dasar Konstitusional",
+        q: "Penegasan bahwa Negara Indonesia adalah negara hukum tercantum secara eksplisit dalam UUD NRI Tahun 1945 yaitu ....",
+        options: ["Pasal 1 Ayat (1)", "Pasal 1 Ayat (2)", "Pasal 1 Ayat (3)", "Pasal 27 Ayat (1)"],
+        ans: 2,
+        exp: "Pasal 1 Ayat (3) UUD NRI Tahun 1945 berbunyi: 'Negara Indonesia adalah negara hukum'."
+      },
+      {
+        cat: "Sifat Norma Hukum",
+        q: "Salah satu sifat utama norma hukum adalah 'imperatif' atau memaksa, yang artinya ....",
+        options: ["Boleh dipatuhi hanya jika sedang diawasi polisi", "Wajib ditaati oleh setiap warga negara tanpa terkecuali", "Hanya mengikat warga negara yang sudah dewasa", "Sanksinya menunggu kesadaran pribadi pelanggar"],
+        ans: 1,
+        exp: "Sifat memaksa (imperatif) berarti setiap orang wajib tunduk pada aturan hukum demi ketertiban bersama."
+      },
+      {
+        cat: "Perbedaan Norma",
+        q: "Perbedaan paling mencolok antara sanksi norma hukum dengan sanksi norma kesopanan adalah ....",
+        options: ["Norma hukum sanksinya berupa rasa bersalah di hati", "Norma hukum sanksinya tegas, nyata, dan dijatuhkan aparat negara", "Norma kesopanan sanksinya berupa denda uang ke kas negara", "Norma kesopanan dibuat oleh Dewan Perwakilan Rakyat"],
+        ans: 1,
+        exp: "Sanksi norma hukum bersifat tegas dan nyata (denda, kurungan, penjara) yang dijatuhkan lembaga peradilan negara, sedangkan norma kesopanan berupa teguran atau cemoohan."
+      },
+      {
+        cat: "Sumber Norma",
+        q: "Norma hukum bersumber dari lembaga resmi negara, sedangkan norma kesusilaan bersumber dari ....",
+        options: ["Kitab suci masing-masing agama", "Adat istiadat kerajaan kuno", "Hati nurani manusia", "Peraturan Pemerintah Daerah"],
+        ans: 2,
+        exp: "Norma kesusilaan bersumber dari suara hati nurani manusia yang membedakan perbuatan baik dan buruk."
+      },
+      {
+        cat: "Hierarki Hukum",
+        q: "Dalam tata urutan peraturan perundang-undangan di Indonesia (UU No. 12 Tahun 2011), kedudukan tertinggi ditempati oleh ....",
+        options: ["Undang-Undang (UU)", "Ketetapan MPR", "UUD NRI Tahun 1945", "Peraturan Presiden"],
+        ans: 2,
+        exp: "UUD NRI Tahun 1945 merupakan hukum dasar tertulis tertinggi di Negara Kesatuan Republik Indonesia."
+      },
+      {
+        cat: "Asas Hukum",
+        q: "Asas 'Equality Before the Law' dalam negara hukum Indonesia mengandung makna bahwa ....",
+        options: ["Pejabat negara kebal dari tuntutan hukum", "Semua warga negara memiliki kedudukan yang sama di hadapan hukum", "Hukum hanya melindungi golongan tertentu", "Hakim boleh memihak keluarga sendiri"],
+        ans: 1,
+        exp: "Equality Before the Law berarti persamaan kedudukan setiap warga negara di hadapan hukum dan pemerintahan (Pasal 27 Ayat 1 UUD 1945)."
+      },
+      {
+        cat: "Penerapan di Jalan Raya",
+        q: "Siswa SMP kelas 9 belum diperbolehkan mengendarai sepeda motor ke sekolah karena ....",
+        options: ["Belum memiliki Surat Izin Mengemudi (SIM) sesuai UU Lalu Lintas", "Sepeda motor hanya boleh dipakai pada hari libur", "Belum memiliki Kartu Keluarga", "Tidak ada tempat parkir di sekolah"],
+        ans: 0,
+        exp: "Menurut UU No. 22 Tahun 2009 tentang Lalu Lintas, batas usia minimal pemohon SIM C adalah 17 tahun dan memiliki KTP."
+      },
+      {
+        cat: "Aparat Penegak Hukum",
+        q: "Lembaga penegak hukum yang bertugas memelihara keamanan, ketertiban masyarakat, serta melakukan penyelidikan tindak pidana adalah ....",
+        options: ["Mahkamah Agung", "Kepolisian Negara Republik Indonesia (Polri)", "Kejaksaan Agung", "Komisi Pemilihan Umum"],
+        ans: 1,
+        exp: "Polri berperan sebagai alat negara yang menjaga keamanan, ketertiban, menegakkan hukum, dan mengayomi masyarakat."
+      },
+      {
+        cat: "Tujuan Hukum",
+        q: "Menurut filsuf hukum Gustav Radbruch, tiga nilai dasar yang menjadi tujuan hukum adalah ....",
+        options: ["Kekuasaan, kekayaan, dan ketenaran", "Keadilan, kemanfaatan, dan kepastian hukum", "Kebebasan, persaingan, dan kemenangan", "Kepatuhan, ketakutan, dan hukuman"],
+        ans: 1,
+        exp: "Gustav Radbruch merumuskan 3 tujuan utama hukum: keadilan (gerechtigkeit), kemanfaatan (zweckmassigkeit), dan kepastian hukum (rechtssicherheit)."
+      },
+      {
+        cat: "Penerapan di Sekolah",
+        q: "Tindakan siswa SMPS Nurul Fitri yang mencerminkan kepatuhan terhadap norma hukum di lingkungan sekolah adalah ....",
+        options: ["Menyapa guru dengan ramah saat berpapasan", "Tidak melakukan tindakan perundungan (bullying) terhadap teman", "Berdoa bersama sebelum pelajaran dimulai", "Meminjamkan pulpen kepada teman sebangku"],
+        ans: 1,
+        exp: "Tidak melakukan bullying adalah wujud kepatuhan hukum karena perundungan dilarang dalam UU Perlindungan Anak dan tata tertib sekolah."
+      },
+      {
+        cat: "Hukum Tidak Tertulis",
+        q: "Contoh aturan hukum tidak tertulis yang diakui dan hidup dalam masyarakat Indonesia adalah ....",
+        options: ["Kitab Undang-Undang Hukum Pidana (KUHP)", "Hukum Adat di daerah tertentu", "Undang-Undang Sistem Pendidikan Nasional", "Peraturan Daerah tentang Pajak"],
+        ans: 1,
+        exp: "Hukum adat merupakan aturan tidak tertulis yang tumbuh di masyarakat adat dan diakui negara selama tidak bertentangan dengan Pancasila dan UUD 1945."
+      },
+      {
+        cat: "Sanksi Hukum",
+        q: "Berikut ini yang merupakan contoh sanksi nyata dari pelanggaran norma hukum adalah ....",
+        options: ["Dikucilkan oleh tetangga sekitar rumah", "Merasa gelisah dan menyesal sepanjang malam", "Dikenakan denda tilang atau pidana kurungan", "Mendapat dosa dan balasan di akhirat"],
+        ans: 2,
+        exp: "Denda tilang dan pidana kurungan merupakan sanksi tegas dan nyata yang dijatuhkan atas pelanggaran norma hukum."
+      },
+      {
+        cat: "Penerapan di Masyarakat",
+        q: "Ketika warga menangkap seorang pencuri di lingkungan kampung, sikap yang sesuai dengan norma hukum adalah ....",
+        options: ["Menghakimi pelaku bersama-sama hingga babak belur", "Menyerahkan pelaku kepada pihak kepolisian untuk diproses hukum", "Membiarkan pelaku pergi begitu saja tanpa laporan", "Menyita seluruh harta keluarga pelaku secara sepihak"],
+        ans: 1,
+        exp: "Negara hukum melarang tindakan main hakim sendiri (eigenrichting). Pelaku kejahatan wajib diserahkan kepada aparat kepolisian."
+      },
+      {
+        cat: "Administrasi Kependudukan",
+        q: "Setiap warga negara Indonesia yang telah berusia 17 tahun atau sudah menikah wajib memiliki dokumen hukum berupa ....",
+        options: ["Surat Izin Usaha", "Kartu Tanda Penduduk Elektronik (e-KTP)", "Paspor Dinas", "Kartu Pelajar SMP"],
+        ans: 1,
+        exp: "Berdasarkan UU Administrasi Kependudukan, WNI berusia 17 tahun wajib memiliki e-KTP sebagai identitas resmi negara."
+      },
+      {
+        cat: "Pendapat Ahli",
+        q: "Ahli hukum Indonesia yang mendefinisikan hukum sebagai keseluruhan kaidah dan asas yang mengatur pergaulan hidup manusia untuk memelihara ketertiban adalah ....",
+        options: ["Prof. Dr. Mochtar Kusumaatmadja", "Ir. Soekarno", "Ki Hajar Dewantara", "Drs. Mohammad Hatta"],
+        ans: 0,
+        exp: "Prof. Dr. Mochtar Kusumaatmadja adalah pakar hukum ternama Indonesia yang menekankan fungsi hukum sebagai sarana pemelihara ketertiban dan pembaruan masyarakat."
+      },
+      {
+        cat: "Hukum Siber (UU ITE)",
+        q: "Menyebarkan berita bohong (hoaks) dan pencemaran nama baik melalui media sosial merupakan pelanggaran norma hukum yang diatur dalam ....",
+        options: ["UU Lalu Lintas dan Angkutan Jalan", "UU Informasi dan Transaksi Elektronik (UU ITE)", "UU Kepegawaian Negara", "UU Kelautan dan Perikanan"],
+        ans: 1,
+        exp: "Aktivitas digital seperti larangan menyebar hoaks, fitnah, dan perundungan siber diatur dalam UU ITE."
+      },
+      {
+        cat: "Peran Jaksa",
+        q: "Dalam proses peradilan pidana di Indonesia, aparat yang bertugas melakukan penuntutan terhadap terdakwa di sidang pengadilan adalah ....",
+        options: ["Advokat / Pengacara", "Jaksa Penuntut Umum", "Panitera Pengadilan", "Saksi Ahli"],
+        ans: 1,
+        exp: "Jaksa adalah pejabat fungsional yang diberi wewenang oleh undang-undang untuk bertindak sebagai penuntut umum dan pelaksana putusan pengadilan."
+      },
+      {
+        cat: "Peran Hakim",
+        q: "Aparat penegak hukum yang berwenang memeriksa, mengadili, dan memutus perkara di pengadilan secara adil adalah ....",
+        options: ["Hakim", "Polisi Lalu Lintas", "Notaris", "Satuan Polisi Pamong Praja"],
+        ans: 0,
+        exp: "Hakim adalah pejabat peradilan negara yang diberi wewenang oleh undang-undang untuk mengadili dan memutus perkara."
+      },
+      {
+        cat: "Penerapan di Keluarga",
+        q: "Contoh perwujudan norma hukum di dalam lingkungan keluarga adalah ....",
+        options: ["Mencium tangan ayah dan ibu sebelum berangkat sekolah", "Mencatatkan kelahiran anak untuk memperoleh Akta Kelahiran", "Membantu ibu mencuci piring setelah makan malam", "Berbicara dengan nada lembut kepada kakak dan adik"],
+        ans: 1,
+        exp: "Mengurus Akta Kelahiran adalah pemenuhan hak hukum anak sesuai UU Perlindungan Anak dan UU Administrasi Kependudukan."
+      },
+      {
+        cat: "Isi Norma Hukum",
+        q: "Pada dasarnya, kaidah atau isi dalam norma hukum terdiri atas dua hal pokok, yaitu ....",
+        options: ["Pujian dan hadiah", "Perintah dan larangan", "Saran dan harapan", "Anjuran dan imbauan"],
+        ans: 1,
+        exp: "Norma hukum berisi perintah (hal yang wajib dilakukan) dan larangan (hal yang tidak boleh dilakukan)."
+      },
+      {
+        cat: "Lembaga Legislatif",
+        q: "Di Indonesia, Undang-Undang (UU) dibentuk oleh Dewan Perwakilan Rakyat (DPR) dengan persetujuan bersama ....",
+        options: ["Mahkamah Konstitusi", "Presiden", "Komisi Yudisial", "Badan Pemeriksa Keuangan"],
+        ans: 1,
+        exp: "Sesuai Pasal 20 Ayat (2) UUD NRI 1945, setiap rancangan undang-undang dibahas oleh DPR dan Presiden untuk mendapat persetujuan bersama."
+      },
+      {
+        cat: "Kasus Lalu Lintas",
+        q: "Pengendara sepeda motor yang menerobos lampu merah di persimpangan jalan telah melanggar norma hukum karena ....",
+        options: ["Membahayakan keselamatan pengguna jalan lain dan melanggar UU Lalu Lintas", "Membuat kendaraan cepat rusak", "Tidak sopan kepada petugas kebersihan", "Bertentangan dengan kebiasaan adat setempat"],
+        ans: 0,
+        exp: "Rambu lalu lintas merupakan bagian dari aturan hukum tertulis (UU No. 22 Tahun 2009) untuk menjaga keselamatan di jalan raya."
+      },
+      {
+        cat: "Kewajiban Warga Negara",
+        q: "Pasal 27 Ayat (1) UUD NRI Tahun 1945 mewajibkan setiap warga negara untuk menjunjung hukum dan pemerintahan itu dengan ....",
+        options: ["Syarat-syarat tertentu", "Tidak ada kecualinya", "Persetujuan ketua RT", "Membayar biaya pendaftaran"],
+        ans: 1,
+        exp: "Pasal 27 Ayat (1) berbunyi: 'Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya'."
+      },
+      {
+        cat: "Peraturan Daerah",
+        q: "Aturan larangan merokok di kawasan sekolah dan fasilitas kesehatan yang ditetapkan oleh Pemerintah Kabupaten/Kota berbentuk ....",
+        options: ["Ketetapan MPR", "Peraturan Daerah (Perda)", "Undang-Undang Dasar", "Keputusan Menteri Luar Negeri"],
+        ans: 1,
+        exp: "Kawasan Tanpa Rokok di tingkat kabupaten/kota diatur melalui Peraturan Daerah (Perda) yang disusun kepala daerah bersama DPRD."
+      },
+      {
+        cat: "Perlindungan Anak",
+        q: "Setiap anak di Indonesia berhak memperoleh pendidikan dan perlindungan dari tindak kekerasan. Hal ini dijamin oleh norma hukum yaitu ....",
+        options: ["UU Perlindungan Anak dan UUD NRI 1945 Pasal 28B", "Peraturan Desa tentang Ronda Malam", "Norma kesopanan pergaulan remaja", "Konvensi perdagangan internasional"],
+        ans: 0,
+        exp: "Hak anak atas perlindungan dan pendidikan dijamin dalam Pasal 28B Ayat (2) UUD 1945 dan UU Perlindungan Anak."
+      },
+      {
+        cat: "Dampak Pelanggaran Hukum",
+        q: "Apabila norma hukum di suatu negara tidak ditegakkan secara adil, maka akibat yang akan timbul di masyarakat adalah ....",
+        options: ["Terciptanya kedamaian dan ketenangan", "Terjadinya kekacauan, konflik, dan hukum rimba", "Meningkatnya kepercayaan masyarakat kepada pemerintah", "Berkurangnya angka pelanggaran lalu lintas"],
+        ans: 1,
+        exp: "Tanpa penegakan hukum yang adil, masyarakat akan kehilangan rasa aman dan rentan terjadi kekacauan (anarki)."
+      },
+      {
+        cat: "Kodifikasi Hukum",
+        q: "Pembukuan jenis-jenis hukum tertentu ke dalam kitab undang-undang secara sistematis dan lengkap (seperti KUHP) disebut ....",
+        options: ["Kodifikasi hukum", "Sosialisasi hukum", "Reformasi hukum", "Amandemen hukum"],
+        ans: 0,
+        exp: "Kodifikasi adalah pembukuan jenis-jenis hukum tertentu dalam kitab undang-undang secara sistematis dan lengkap."
+      },
+      {
+        cat: "Hukum Publik vs Privat",
+        q: "Hukum yang mengatur hubungan antara negara dengan perseorangan atau menyangkut kepentingan umum (seperti hukum pidana) termasuk ....",
+        options: ["Hukum Publik", "Hukum Privat (Perdata)", "Hukum Waris Keluarga", "Hukum Dagang Pribadi"],
+        ans: 0,
+        exp: "Hukum publik (seperti hukum pidana dan hukum tata negara) mengatur kepentingan umum dan hubungan negara dengan warga negara."
+      },
+      {
+        cat: "Kasus Lingkungan",
+        q: "Sebuah pabrik membuang limbah beracun ke sungai sehingga mencemari air warga. Perbuatan pabrik tersebut melanggar ....",
+        options: ["Norma kesopanan warga desa", "Norma hukum perlindungan dan pengelolaan lingkungan hidup", "Norma kesusilaan pribadi", "Aturan tata tertib lalu lintas"],
+        ans: 1,
+        exp: "Pencemaran lingkungan dilarang keras oleh UU No. 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup."
+      },
+      {
+        cat: "Kesadaran Hukum Pelajar",
+        q: "Ciri pelajar kelas 9 yang memiliki kesadaran hukum tinggi ditunjukkan dengan perilaku ....",
+        options: ["Mematuhi aturan hanya ketika ada guru piket yang mengawasi", "Menaati tata tertib dengan kesadaran sendiri demi kebaikan bersama", "Mencari celah agar bisa melanggar aturan tanpa ketahuan", "Ikut-ikutan teman membolos saat jam pelajaran"],
+        ans: 1,
+        exp: "Kesadaran hukum sejati lahir dari pemahaman dan kesadaran diri sendiri, bukan karena takut diawasi petugas."
+      },
+      {
+        cat: "Konvensi Ketatanegaraan",
+        q: "Pidato kenegaraan Presiden Republik Indonesia setiap tanggal 16 Agustus di depan sidang DPR/MPR merupakan contoh dari ....",
+        options: ["Peraturan Pemerintah Pengganti UU", "Konvensi (hukum dasar tidak tertulis)", "Peraturan Daerah Provinsi", "Keputusan Hakim Pengadilan Negeri"],
+        ans: 1,
+        exp: "Konvensi adalah aturan dasar tidak tertulis yang timbul dan terpelihara dalam praktik penyelenggaraan negara."
+      },
+      {
+        cat: "Tindak Pidana Korupsi",
+        q: "Perbuatan menyalahgunakan wewenang untuk memperkaya diri sendiri yang merugikan keuangan negara disebut ....",
+        options: ["Vandalisme", "Korupsi", "Pelanggaran kesopanan", "Kelalaian administrasi"],
+        ans: 1,
+        exp: "Korupsi adalah kejahatan luar biasa yang merugikan keuangan negara dan melanggar UU Pemberantasan Tindak Pidana Korupsi."
+      },
+      {
+        cat: "Hakikat Sanksi",
+        q: "Mengapa sanksi dalam norma hukum bersifat memaksa dan dapat dipaksakan oleh alat negara?",
+        options: ["Agar warga negara takut dan tidak berani berpendapat", "Untuk menjamin agar aturan hukum benar-benar ditaati demi ketertiban umum", "Supaya kas negara selalu penuh dari uang denda", "Karena tidak ada norma lain di Indonesia"],
+        ans: 1,
+        exp: "Sifat memaksa bertujuan menjamin efektivitas aturan agar ketertiban dan keadilan dalam masyarakat tetap terjaga."
+      },
+      {
+        cat: "Studi Kasus Sekolah",
+        q: "Rafi menemukan dompet berisi uang dan kartu identitas di halaman SMPS Nurul Fitri, lalu menyerahkannya kepada guru BK. Sikap Rafi mencerminkan ....",
+        options: ["Pelanggaran norma kesopanan", "Kepatuhan terhadap norma kesusilaan dan norma hukum (tidak mengambil hak orang lain)", "Tindakan mencari perhatian guru", "Pelanggaran tata tertib sekolah"],
+        ans: 1,
+        exp: "Mengembalikan barang temuan menunjukkan kejujuran (norma kesusilaan) sekaligus menghormati hak milik orang lain (norma hukum)."
+      },
+      {
+        cat: "Pajak dan Negara",
+        q: "Membayar pajak tepat waktu merupakan kewajiban warga negara yang diatur dalam UUD NRI 1945 Pasal 23A. Manfaat utama pajak adalah ....",
+        options: ["Untuk membiayai pembangunan fasilitas umum, pendidikan, dan kesehatan rakyat", "Untuk memperkaya pejabat daerah", "Untuk menghapuskan semua peraturan hukum", "Untuk menggantikan peran kepolisian"],
+        ans: 0,
+        exp: "Pajak yang bersifat memaksa berdasarkan undang-undang digunakan untuk membiayai pembangunan negara bagi kemakmuran rakyat."
+      },
+      {
+        cat: "Hak Cipta",
+        q: "Mengunduh dan memperjualbelikan karya buku atau lagu orang lain secara bajakan tanpa izin penciptanya merupakan pelanggaran ....",
+        options: ["Norma kesopanan bertamu", "Norma hukum tentang Hak Cipta", "Norma agama tentang ibadah", "Aturan ketertiban RT/RW"],
+        ans: 1,
+        exp: "Karya cipta dilindungi oleh UU Hak Cipta. Pembajakan merupakan tindakan ilegal yang merugikan pencipta."
+      },
+      {
+        cat: "Lapor Tamu 1x24 Jam",
+        q: "Aturan wajib lapor bagi tamu yang menginap lebih dari 1x24 jam kepada ketua RT bertujuan untuk ....",
+        options: ["Membatasi kebebasan warga menerima tamu", "Menjaga keamanan, ketertiban, dan mendata penduduk di lingkungan masyarakat", "Memungut biaya penginapan dari tamu", "Menggantikan fungsi kartu identitas"],
+        ans: 1,
+        exp: "Wajib lapor 1x24 jam merupakan aturan ketertiban lingkungan untuk mencegah potensi gangguan keamanan."
+      },
+      {
+        cat: "Simbol Negara",
+        q: "Menghormati Bendera Merah Putih saat upacara bendera hari Senin di sekolah merupakan pelaksanaan norma hukum yang diatur dalam ....",
+        options: ["UU No. 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan", "Peraturan Daerah tentang Kebersihan Pasar", "Kitab Undang-Undang Hukum Dagang", "Norma kesusilaan pribadi"],
+        ans: 0,
+        exp: "Tata cara penghormatan terhadap Bendera Merah Putih dan simbol negara diatur resmi dalam UU No. 24 Tahun 2009."
+      },
+      {
+        cat: "Penyelesaian Sengketa",
+        q: "Jika dua warga berselisih mengenai batas tanah pekarangan dan tidak tercapai musyawarah, jalur yang tepat sesuai negara hukum adalah ....",
+        options: ["Mengadu kekuatan fisik di lapangan desa", "Mengajukan gugatan perdata melalui Pengadilan Negeri", "Merusak pagar rumah tetangga pada malam hari", "Menyebarkan fitnah di media sosial"],
+        ans: 1,
+        exp: "Sengketa hak milik atau batas tanah merupakan ranah hukum perdata yang diselesaikan secara sah melalui Pengadilan Negeri."
+      },
+      {
+        cat: "Narkotika",
+        q: "Penyalahgunaan narkotika dan obat-obatan terlarang dilarang keras oleh norma hukum karena ....",
+        options: ["Merusak kesehatan fisik, mental, dan masa depan generasi bangsa", "Harganya sangat mahal di pasaran", "Hanya boleh dikonsumsi saat liburan", "Tidak disukai oleh tetangga"],
+        ans: 0,
+        exp: "UU Narkotika melarang keras penyalahgunaan narkoba karena merusak kesehatan, akal sehat, dan ketahanan bangsa."
+      },
+      {
+        cat: "Fiksi Hukum",
+        q: "Dalam ilmu hukum dikenal asas fiksi hukum (presumptio iures de iure) yang artinya ....",
+        options: ["Setiap orang dianggap tahu hukum setelah suatu undang-undang diundangkan secara resmi", "Hukum hanya berlaku bagi orang yang pernah sekolah hukum", "Warga desa bebas melanggar undang-undang baru", "Hukum bersifat khayalan dan tidak nyata"],
+        ans: 0,
+        exp: "Asas fiksi hukum menyatakan bahwa setelah peraturan diundangkan dalam Lembaran Negara, setiap orang dianggap mengetahuinya sehingga tidak bisa beralasan 'tidak tahu aturan'."
+      },
+      {
+        cat: "Peran Pelajar",
+        q: "Sebagai siswa kelas 9 SMPS Nurul Fitri, cara terbaik menyosialisasikan budaya sadar hukum kepada adik kelas adalah ....",
+        options: ["Memberikan teladan langsung dengan datang tepat waktu dan berpakaian rapi sesuai aturan", "Memarahi adik kelas setiap kali mereka berbuat salah", "Membuat aturan sendiri tanpa izin pihak sekolah", "Membiarkan pelanggaran terjadi agar tidak dianggap ikut campur"],
+        ans: 0,
+        exp: "Keteladanan nyata dari kakak kelas merupakan cara paling efektif untuk menumbuhkan budaya disiplin dan sadar hukum di sekolah."
+      },
+      {
+        cat: "Kesimpulan Norma Hukum",
+        q: "Kesimpulan paling tepat mengenai hubungan antara norma hukum dan keempat norma lainnya di Indonesia adalah ....",
+        options: ["Norma hukum menghapus keberadaan norma agama dan kesopanan", "Norma hukum hadir memperkuat norma lain dengan memberikan sanksi tegas demi ketertiban bersama", "Norma hukum hanya berlaku di kota besar saja", "Norma hukum tidak berkaitan dengan nilai-nilai Pancasila"],
+        ans: 1,
+        exp: "Keempat norma saling melengkapi. Norma hukum memperkuat perlindungan masyarakat dengan sanksi tegas dan nyata yang bersumber dari nilai-nilai Pancasila."
+      }
+    ];
+
+    // State Kuis Interaktif
+    let currentQIndex = 0;
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+    let doubtFlags = new Array(quizQuestions.length).fill(false);
+    let isQuizFinished = false;
+
+    function initQuiz() {
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('quiz-number-grid');
+      grid.innerHTML = '';
+
+      quizQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentQIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        };
+
+        let classes = 'w-full aspect-square rounded-xl font-bold text-sm flex items-center justify-center transition border ';
+        if (idx === currentQIndex) {
+          classes += 'bg-cyan-600 text-white border-cyan-700 ring-2 ring-cyan-300 scale-105';
+        } else if (doubtFlags[idx]) {
+          classes += 'bg-amber-400 text-slate-900 border-amber-500';
+        } else if (userAnswers[idx] !== null) {
+          if (isQuizFinished) {
+            classes += userAnswers[idx] === quizQuestions[idx].ans
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else {
+            classes += 'bg-emerald-500 text-white border-emerald-600';
+          }
+        } else {
+          classes += 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-cyan-100';
+        }
+
+        btn.className = classes;
+        grid.appendChild(btn);
+      });
+
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      document.getElementById('quiz-answered-count').textContent = answeredCount;
+      document.getElementById('quiz-progress-text').textContent = `${currentQIndex + 1} / ${quizQuestions.length}`;
+    }
+
+    function renderCurrentQuestion() {
+      const qData = quizQuestions[currentQIndex];
+      document.getElementById('quiz-question-badge').textContent = `Soal Nomor ${currentQIndex + 1}`;
+      document.getElementById('quiz-category-badge').textContent = qData.cat;
+      document.getElementById('quiz-question-text').textContent = qData.q;
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const showInstant = document.getElementById('instant-feedback-toggle').checked || isQuizFinished;
+      const selectedAns = userAnswers[currentQIndex];
+
+      qData.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.onclick = () => selectQuizOption(optIdx);
+
+        let btnClass = 'w-full text-left p-4 rounded-2xl border-2 font-semibold flex items-center gap-3.5 transition ';
+        let badgeClass = 'w-9 h-9 rounded-xl font-display font-bold flex items-center justify-center shrink-0 ';
+
+        if (selectedAns !== null && showInstant) {
+          if (optIdx === qData.ans) {
+            btnClass += 'bg-emerald-50 border-emerald-500 text-emerald-950';
+            badgeClass += 'bg-emerald-600 text-white';
+          } else if (optIdx === selectedAns) {
+            btnClass += 'bg-rose-50 border-rose-500 text-rose-950';
+            badgeClass += 'bg-rose-600 text-white';
+          } else {
+            btnClass += 'bg-white border-slate-200 text-slate-600 opacity-75';
+            badgeClass += 'bg-slate-100 text-slate-600';
+          }
+        } else if (selectedAns === optIdx) {
+          btnClass += 'bg-cyan-50 border-cyan-600 text-cyan-950 shadow-sm';
+          badgeClass += 'bg-cyan-600 text-white';
+        } else {
+          btnClass += 'bg-white border-slate-200 text-slate-800 hover:border-cyan-400 hover:bg-sky-50/60';
+          badgeClass += 'bg-sky-100 text-sky-800';
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letters[optIdx]}</span>
+          <span class="flex-1 text-base">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Tampilkan atau sembunyikan pembahasan
+      const expBox = document.getElementById('quiz-explanation-box');
+      if (selectedAns !== null && showInstant) {
+        expBox.classList.remove('hidden');
+        const isCorrect = selectedAns === qData.ans;
+        expBox.className = isCorrect
+          ? 'mt-6 p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-300'
+          : 'mt-6 p-4 rounded-2xl border-2 bg-amber-50 border-amber-300';
+        document.getElementById('quiz-explanation-title').innerHTML = isCorrect
+          ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> Jawabanmu Benar!'
+          : `<i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i> Jawaban Kurang Tepat (Kunci: ${letters[qData.ans]})`;
+        document.getElementById('quiz-explanation-text').textContent = qData.exp;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Tombol prev/next state
+      document.getElementById('btn-prev-q').disabled = currentQIndex === 0;
+      document.getElementById('btn-next-q').disabled = currentQIndex === quizQuestions.length - 1;
+    }
+
+    function selectQuizOption(optIdx) {
+      if (isQuizFinished) return;
+      userAnswers[currentQIndex] = optIdx;
+      doubtFlags[currentQIndex] = false;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    function prevQuestion() {
+      if (currentQIndex > 0) {
+        currentQIndex--;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < quizQuestions.length - 1) {
+        currentQIndex++;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+      }
+    }
+
+    function toggleDoubt() {
+      doubtFlags[currentQIndex] = !doubtFlags[currentQIndex];
+      renderQuestionGrid();
+    }
+
+    function finishQuiz() {
+      isQuizFinished = true;
+      let correct = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans === quizQuestions[idx].ans) correct++;
+      });
+
+      const wrong = quizQuestions.length - correct;
+      const score = Math.round((correct / quizQuestions.length) * 100);
+      const studentName = document.getElementById('student-name').value.trim() || 'Siswa Hebat SMPS Nurul Fitri';
+      const studentClass = document.getElementById('student-class').value;
+
+      let predicate = 'Perlu Belajar Lagi';
+      let desc = 'Jangan menyerah! Silakan baca kembali tab Materi Lengkap lalu coba kuis ini lagi ya.';
+      if (score >= 90) {
+        predicate = 'Sangat Baik (A)';
+        desc = 'Mumtaz! Pemahamanmu tentang Norma Hukum sangat luar biasa. Pertahankan prestasimu!';
+      } else if (score >= 78) {
+        predicate = 'Baik (B)';
+        desc = 'Bagus sekali! Kamu sudah memahami sebagian besar materi Norma Hukum dengan baik.';
+      } else if (score >= 65) {
+        predicate = 'Cukup (C)';
+        desc = 'Cukup baik! Coba tinjau kembali soal yang masih salah untuk memperdalam pemahamanmu.';
+      }
+
+      document.getElementById('result-student-title').textContent = `${studentName} (${studentClass})`;
+      document.getElementById('result-predicate-desc').textContent = desc;
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-correct').textContent = correct;
+      document.getElementById('result-wrong').textContent = wrong;
+      document.getElementById('result-grade').textContent = predicate;
+
+      document.getElementById('quiz-active-area').classList.add('hidden');
+      document.getElementById('quiz-result-area').classList.remove('hidden');
+    }
+
+    function reviewQuizAnswers() {
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      currentQIndex = 0;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    function resetQuiz() {
+      currentQIndex = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      doubtFlags = new Array(quizQuestions.length).fill(false);
+      isQuizFinished = false;
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    document.getElementById('instant-feedback-toggle').addEventListener('change', () => {
+      renderCurrentQuestion();
+    });
+
+    /* =========================================================================
+       5. PERMAINAN DRAG AND DROP (30 PILIHAN / KARTU KASUS DALAM 3 RONDE)
+    ========================================================================= */
+    const ddRoundsConfig = {
+      1: {
+        leftTitle: "Norma Hukum",
+        leftDesc: "Aturan resmi negara, tertulis/mengikat, sanksi tegas & nyata",
+        leftIcon: "fa-scale-balanced",
+        rightTitle: "Bukan Norma Hukum",
+        rightDesc: "Norma Agama, Norma Kesusilaan, atau Norma Kesopanan",
+        rightIcon: "fa-hands-holding-heart"
+      },
+      2: {
+        leftTitle: "Kepatuhan Norma Hukum",
+        leftDesc: "Perilaku taat aturan hukum di keluarga, sekolah, & negara",
+        leftIcon: "fa-circle-check",
+        rightTitle: "Pelanggaran Norma Hukum",
+        rightDesc: "Perbuatan melanggar hukum & dapat dikenai sanksi tegas",
+        rightIcon: "fa-triangle-exclamation"
+      },
+      3: {
+        leftTitle: "Ciri & Sifat Norma Hukum",
+        leftDesc: "Karakteristik atau sifat khas dari berlakunya hukum",
+        leftIcon: "fa-shield-halved",
+        rightTitle: "Sumber & Lembaga Hukum",
+        rightDesc: "Dasar peraturan tertulis maupun aparat penegak hukum",
+        rightIcon: "fa-landmark"
+      }
+    };
+
+    // Total 30 Kartu Pilihan (10 per ronde)
+    const ddItemsData = [
+      // RONDE 1 (1 - 10): Norma Hukum vs Bukan Norma Hukum
+      { id: 1, round: 1, text: "Memakai helm standar SNI saat berkendara motor di jalan raya", target: "left" },
+      { id: 2, round: 1, text: "Mencium tangan kedua orang tua sebelum berangkat ke sekolah", target: "right" },
+      { id: 3, round: 1, text: "Memiliki Akta Kelahiran dan Kartu Keluarga dari Dukcapil", target: "left" },
+      { id: 4, round: 1, text: "Melaksanakan ibadah shalat lima waktu tepat pada waktunya", target: "right" },
+      { id: 5, round: 1, text: "Jujur tidak menyontek saat ujian karena suara hati nurani", target: "right" },
+      { id: 6, round: 1, text: "Membayar Pajak Bumi dan Bangunan (PBB) setiap tahun", target: "left" },
+      { id: 7, round: 1, text: "Membungkukkan badan saat berjalan melewati orang yang lebih tua", target: "right" },
+      { id: 8, round: 1, text: "Dilarang menyebarkan berita hoaks di media sosial (UU ITE)", target: "left" },
+      { id: 9, round: 1, text: "Bersedekah membantu fakir miskin dengan ikhlas", target: "right" },
+      { id: 10, round: 1, text: "Wajib memiliki e-KTP bagi warga negara berusia 17 tahun", target: "left" },
+
+      // RONDE 2 (11 - 20): Kepatuhan vs Pelanggaran Norma Hukum
+      { id: 11, round: 2, text: "Berhenti di belakang garis marka saat lampu lalu lintas merah", target: "left" },
+      { id: 12, round: 2, text: "Melakukan perundungan (cyberbullying) kepada teman di grup chat", target: "right" },
+      { id: 13, round: 2, text: "Menyerahkan pencuri yang tertangkap warga ke kantor polisi", target: "left" },
+      { id: 14, round: 2, text: "Mengendarai sepeda motor ke sekolah padahal belum punya SIM", target: "right" },
+      { id: 15, round: 2, text: "Melapor kepada Ketua RT jika ada tamu menginap lebih dari 24 jam", target: "left" },
+      { id: 16, round: 2, text: "Mencoret-coret fasilitas umum dan dinding kelas (vandalisme)", target: "right" },
+      { id: 17, round: 2, text: "Menyeberang jalan raya menggunakan jembatan penyeberangan / zebra cross", target: "left" },
+      { id: 18, round: 2, text: "Membuang limbah sampah ke aliran sungai secara sembarangan", target: "right" },
+      { id: 19, round: 2, text: "Mengembalikan dompet teman yang jatuh tanpa mengambil isinya", target: "left" },
+      { id: 20, round: 2, text: "Menyalahgunakan wewenang jabatan untuk korupsi uang negara", target: "right" },
+
+      // RONDE 3 (21 - 30): Ciri & Sifat Hukum vs Sumber & Lembaga Hukum
+      { id: 21, round: 3, text: "Bersifat memaksa (imperatif) bagi seluruh warga negara", target: "left" },
+      { id: 22, round: 3, text: "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945", target: "right" },
+      { id: 23, round: 3, text: "Sanksinya tegas dan nyata berupa denda atau penjara", target: "left" },
+      { id: 24, round: 3, text: "Kepolisian Negara Republik Indonesia (Polri)", target: "right" },
+      { id: 25, round: 3, text: "Berlaku asas persamaan kedudukan di hadapan hukum", target: "left" },
+      { id: 26, round: 3, text: "Peraturan Pemerintah Pengganti Undang-Undang (Perppu)", target: "right" },
+      { id: 27, round: 3, text: "Dibuat oleh badan-badan resmi negara yang berwenang", target: "left" },
+      { id: 28, round: 3, text: "Kejaksaan Agung dan Hakim Pengadilan Negeri", target: "right" },
+      { id: 29, round: 3, text: "Memuat perintah yang wajib ditaati dan larangan tegas", target: "left" },
+      { id: 30, round: 3, text: "Peraturan Daerah (Perda) Provinsi dan Kabupaten/Kota", target: "right" }
+    ];
+
+    let currentDDRound = 1;
+    let ddPlacements = {}; // { itemId: 'left' | 'right' | null }
+    let ddCheckedRounds = { 1: false, 2: false, 3: false };
+    let selectedTouchCardId = null;
+
+    function initDragDrop() {
+      ddItemsData.forEach(item => {
+        ddPlacements[item.id] = null;
+      });
+      renderDDRound();
+    }
+
+    function switchDDRound(roundNum) {
+      currentDDRound = roundNum;
+      selectedTouchCardId = null;
+
+      document.querySelectorAll('.dd-round-btn').forEach((btn, idx) => {
+        if (idx + 1 === roundNum) {
+          btn.className = 'dd-round-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base bg-cyan-600 text-white shadow-md transition';
+        } else {
+          btn.className = 'dd-round-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base bg-sky-100 text-slate-700 hover:bg-cyan-100 transition';
+        }
+      });
+
+      document.getElementById('dd-feedback-banner').classList.add('hidden');
+      renderDDRound();
+    }
+
+    function renderDDRound() {
+      const cfg = ddRoundsConfig[currentDDRound];
+      document.getElementById('dd-zone-left-title').textContent = cfg.leftTitle;
+      document.getElementById('dd-zone-left-desc').textContent = cfg.leftDesc;
+      document.getElementById('dd-zone-left-icon').innerHTML = `<i class="fa-solid ${cfg.leftIcon}"></i>`;
+
+      document.getElementById('dd-zone-right-title').textContent = cfg.rightTitle;
+      document.getElementById('dd-zone-right-desc').textContent = cfg.rightDesc;
+      document.getElementById('dd-zone-right-icon').innerHTML = `<i class="fa-solid ${cfg.rightIcon}"></i>`;
+
+      const sourcePool = document.getElementById('dd-source-pool');
+      const leftContainer = document.getElementById('dd-zone-left-items');
+      const rightContainer = document.getElementById('dd-zone-right-items');
+
+      sourcePool.innerHTML = '';
+      leftContainer.innerHTML = '';
+      rightContainer.innerHTML = '';
+
+      const roundItems = ddItemsData.filter(item => item.round === currentDDRound);
+      let remainingCount = 0;
+
+      roundItems.forEach(item => {
+        const placement = ddPlacements[item.id];
+        const card = createDDCardElement(item, placement);
+
+        if (placement === null) {
+          remainingCount++;
+          sourcePool.appendChild(card);
+        } else if (placement === 'left') {
+          leftContainer.appendChild(card);
+        } else if (placement === 'right') {
+          rightContainer.appendChild(card);
+        }
+      });
+
+      document.getElementById('dd-remaining-label').textContent = `${remainingCount} kartu tersisa`;
+      updateDDTotalScore();
+    }
+
+    function createDDCardElement(item, placement) {
+      const div = document.createElement('div');
+      div.draggable = true;
+      div.id = 'dd-card-' + item.id;
+
+      let baseClass = 'draggable-item p-3.5 rounded-2xl border-2 text-sm sm:text-base font-semibold shadow-sm flex items-center justify-between gap-2 ';
+      if (selectedTouchCardId === item.id) {
+        baseClass += 'selected-touch ';
+      } else if (ddCheckedRounds[currentDDRound] && placement !== null) {
+        const isCorrect = placement === item.target;
+        baseClass += isCorrect
+          ? 'bg-emerald-50 border-emerald-500 text-emerald-950 '
+          : 'bg-rose-50 border-rose-500 text-rose-950 ';
+      } else {
+        baseClass += 'bg-white border-cyan-300 text-slate-800 hover:border-cyan-500 ';
+      }
+
+      div.className = baseClass;
+
+      // Event Drag HTML5
+      div.ondragstart = (e) => {
+        e.dataTransfer.setData('text/plain', item.id.toString());
+        selectedTouchCardId = item.id;
+      };
+
+      // Event Klik / Ketuk untuk HP & Tablet
+      div.onclick = (e) => {
+        e.stopPropagation();
+        if (placement !== null) {
+          // Kembalikan kartu ke wadah asal jika diklik di dalam zona
+          ddPlacements[item.id] = null;
+          ddCheckedRounds[currentDDRound] = false;
+          selectedTouchCardId = null;
+          renderDDRound();
+        } else {
+          selectedTouchCardId = (selectedTouchCardId === item.id) ? null : item.id;
+          renderDDRound();
+        }
+      };
+
+      let statusIcon = '<i class="fa-solid fa-grip-vertical text-cyan-400 shrink-0"></i>';
+      if (ddCheckedRounds[currentDDRound] && placement !== null) {
+        statusIcon = (placement === item.target)
+          ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0"></i>'
+          : '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg shrink-0"></i>';
+      } else if (placement !== null) {
+        statusIcon = '<i class="fa-solid fa-rotate-left text-slate-400 text-xs shrink-0" title="Klik untuk kembalikan"></i>';
+      }
+
+      div.innerHTML = `
+        <span>${item.text}</span>
+        ${statusIcon}
+      `;
+
+      return div;
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function leaveDrop(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, zoneSide) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const itemId = parseInt(e.dataTransfer.getData('text/plain'), 10);
+      if (!isNaN(itemId)) {
+        ddPlacements[itemId] = zoneSide;
+        ddCheckedRounds[currentDDRound] = false;
+        selectedTouchCardId = null;
+        renderDDRound();
+      }
+    }
+
+    function handleZoneClick(zoneSide) {
+      if (selectedTouchCardId !== null) {
+        ddPlacements[selectedTouchCardId] = zoneSide;
+        ddCheckedRounds[currentDDRound] = false;
+        selectedTouchCardId = null;
+        renderDDRound();
+      }
+    }
+
+    function checkCurrentDDRound() {
+      const roundItems = ddItemsData.filter(item => item.round === currentDDRound);
+      const unplaced = roundItems.filter(item => ddPlacements[item.id] === null);
+
+      const banner = document.getElementById('dd-feedback-banner');
+      banner.classList.remove('hidden');
+
+      if (unplaced.length > 0) {
+        banner.className = 'mt-6 p-4 rounded-2xl border-2 font-bold text-center text-base bg-amber-50 border-amber-400 text-amber-900';
+        banner.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1.5"></i> Masih ada ${unplaced.length} kartu yang belum kamu masukkan ke kotak kategori!`;
+        return;
+      }
+
+      ddCheckedRounds[currentDDRound] = true;
+      renderDDRound();
+
+      let roundCorrect = 0;
+      roundItems.forEach(item => {
+        if (ddPlacements[item.id] === item.target) roundCorrect++;
+      });
+
+      if (roundCorrect === 10) {
+        banner.className = 'mt-6 p-4 rounded-2xl border-2 font-bold text-center text-base bg-emerald-50 border-emerald-400 text-emerald-900';
+        banner.innerHTML = `<i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Sempurna! Semua 10 kartu pada Ronde ${currentDDRound} benar! Silakan lanjut ke ronde berikutnya.`;
+      } else {
+        banner.className = 'mt-6 p-4 rounded-2xl border-2 font-bold text-center text-base bg-sky-50 border-cyan-400 text-sky-900';
+        banner.innerHTML = `<i class="fa-solid fa-circle-info text-cyan-600 mr-1.5"></i> Kamu menjawab benar ${roundCorrect} dari 10 kartu. Klik kartu yang bertanda silang merah untuk memindahkannya!`;
+      }
+    }
+
+    function updateDDTotalScore() {
+      let totalCorrect = 0;
+      ddItemsData.forEach(item => {
+        if (ddPlacements[item.id] === item.target) {
+          totalCorrect++;
+        }
+      });
+      document.getElementById('dd-total-score').textContent = totalCorrect;
+    }
+
+    function resetAllDragDrop() {
+      ddItemsData.forEach(item => {
+        ddPlacements[item.id] = null;
+      });
+      ddCheckedRounds = { 1: false, 2: false, 3: false };
+      selectedTouchCardId = null;
+      document.getElementById('dd-feedback-banner').classList.add('hidden');
+      renderDDRound();
+    }
+
+    /* =========================================================================
+       6. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+    ========================================================================= */
+    window.onload = function () {
+      setTheme('pagi');
+      initQuiz();
+      initDragDrop();
+    };
+  </script>
+</body>
+</html>
